@@ -5,6 +5,7 @@ date: 2026-11-30
 tags: [AI agents, Product engineering, Learning]
 ---
 
+import { ChallengeLoop } from "./components/mega/ChallengeLoop";
 import { HarnessStack } from "./components/mega/HarnessStack";
 import { Lanes } from "./components/mega/Lanes";
 import { NightDesk } from "./components/mega/NightDesk";
@@ -21,7 +22,19 @@ I just finished [MEGA.dev](https://mega.dev), a four-week cohort by Theo Browne,
 
 {/* TODO(Ethan): name the author you'd learned from, if you want to. */}
 
-I signed up because one of the authors had already taught me a lot about agents, and I wanted to see the cutting edge of agent development and product engineering, beyond what I see at work. Six ideas stuck with me.
+I signed up because one of the authors had already taught me a lot about agents, and I wanted to see the cutting edge of agent development and product engineering, beyond what I see at work.
+
+## How the challenges work
+
+Each of the 20 challenges dropped my agent into a small, realistic job, like a support desk buried in bug reports or a rental host who needs bookings handled overnight. The course plays the other side: it hands over the task, then checks the result.
+
+I didn't solve them by hand. My job was to put the agent in a place where it could succeed, with the right access, tools, instructions and checks, and then let it work.
+
+<ChallengeLoop alt="How a challenge runs: the course hands over the task and files; I give the agent access, tools and instructions; the agent does the work, asking me only for my calls; the course checks the result. If it's not right, a hint and another try. If it's right, a debrief." />
+
+Two come up below. In **S01E03**, the agent sorted 412 support reports into GitHub issues and wrote a knowledge-base page. In **S04E04**, it ran a "night desk" for the host: a job left running on its own to handle booking updates, followed by 20 payouts.
+
+Six ideas stuck with me.
 
 ## 1. How models actually work
 
@@ -37,13 +50,13 @@ That changed how I think about a bad result. I start by asking which layer might
 
 The course kept coming back to setup, and I think it's right. Remove the barriers so an agent can gather the context it needs, do the work on its own, and get clear signals about how well it did.
 
-Setup tripped me up in S01E03. The course rejected my work more than a dozen times because my agent skipped a step at the start: asking the course for a ticket. I added that step to the instructions every agent reads, so it was in place for every later challenge.
+S01E03 showed me why. The course rejected the work more than a dozen times because the agent skipped one setup step: asking the course for a ticket at the start. I added it to the instructions every agent reads, and every later challenge started with it.
 
 I used the same approach to keep up with the course. Agents kept a private archive of every lesson, running unattended each morning with checks at each step, and I sent the lessons and readings to my Kindle as EPUBs to read away from my computer.
 
 ## 3. Judgment versus plain code
 
-The question I think about most now is how to balance determinism and non-determinism: where a model should make a judgment, and where code should follow a fixed rule. In S04E04, the “night desk” was a job I left running on its own to handle incoming booking updates and payouts. Here's how I divided up the decisions.
+The question I think about most now is how to balance determinism and non-determinism: where a model should make a judgment, and where code should follow a fixed rule. Here's how the S04E04 night desk split its decisions:
 
 <Lanes alt="Three columns. Code confirms receipt, flags repeats and conflicts, handles updates in order for each booking, blocks risky changes and falls back if the model is slow. The model interprets requests and sets unclear ones aside. I decide what to do with payouts that need review and whether to stop other jobs." />
 
@@ -53,7 +66,7 @@ I kept the model's list short. When an action needs approval, "code, not the mod
 
 ## 4. Test the outcome, not the activity
 
-I want agents to check their own work, and I also want a test that tells me whether the result is right. The night desk took six tries.
+I want agents to check their own work, and I also want a test that tells me whether the result is right. The night desk took six tries to get right:
 
 <NightDesk alt="Six attempts at the unattended S04E04 job. Night 1: an update never arrived and payouts failed because of a new tax rule. Night 2: the same update was missing, and another job reading the updates was stopped. Night 3: the update arrived, but the run timed out. Night 4: another update went missing, and both jobs were stopped. Night 5: all updates arrived, but repeats were reported as applied twice. Night 6: all 12 updates were handled and all 20 payouts passed." />
 
