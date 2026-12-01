@@ -4,12 +4,12 @@
  */
 
 const NIGHTS = [
-	{ broke: "Event 5 never arrived, and the payouts failed on a new tax rule.", fix: "Read the new rule from the owner page." },
-	{ broke: "Event 5 went missing again.", fix: "Found another job reading the same events, and stopped it." },
-	{ broke: "Event 5 arrived, but the run timed out before payouts.", fix: "Made the desk catch reused event IDs in code." },
-	{ broke: "Event 12 went missing.", fix: "A second job was likely reading too. Stopped both." },
-	{ broke: "All 12 arrived, but repeats were reported “applied” twice.", fix: "A repeat now keeps its first result." },
-	{ broke: "", fix: "All 12 events handled. All 20 payouts passed." },
+	{ broke: "Update 5 never arrived, and payouts failed because of a new tax rule.", fix: "Read the new rule from the owner page." },
+	{ broke: "Update 5 went missing again.", fix: "Stopped another job that was reading the same updates." },
+	{ broke: "Update 5 arrived, but the run timed out before payouts.", fix: "Added a code check for a reused update ID with new content." },
+	{ broke: "Update 12 went missing.", fix: "A second job was probably reading the updates too. Stopped both." },
+	{ broke: "All 12 updates arrived, but the job reported applying repeats twice.", fix: "Return the original result when an update repeats." },
+	{ broke: "", fix: "All 12 updates handled. All 20 payouts passed." },
 ];
 
 export function NightDesk(_: { alt?: string }) {
@@ -32,7 +32,7 @@ export function NightDesk(_: { alt?: string }) {
 					);
 				})}
 			</ol>
-			<figcaption className="mt-2 font-ui text-xs">S04E04: an unattended night desk, six tries. None of the fixes was a better prompt.</figcaption>
+			<figcaption className="mt-2 font-ui text-xs">Six attempts at the unattended S04E04 job. The fixes changed what the job read and how it handled updates.</figcaption>
 		</figure>
 	);
 }

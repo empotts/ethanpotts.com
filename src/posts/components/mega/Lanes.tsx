@@ -4,17 +4,17 @@ const LANES = [
 	{
 		title: "Code decides",
 		note: "Same input, same answer, every time.",
-		items: ["Acknowledge every event", "Spot repeats and conflicts", "Keep each booking in order", "Refuse risky changes", "Fall back if the model is slow"],
+		items: ["Confirm receipt of each update", "Spot repeats and conflicts", "Handle updates in order for each booking", "Refuse risky changes", "Fall back if the model is slow"],
 	},
 	{
 		title: "The model decides",
-		note: "Reading what a messy event means.",
-		items: ["Work out what each event asks for", "Park anything unclear"],
+		note: "Interpret requests in the updates.",
+		items: ["Identify the requested action", "Set unclear requests aside"],
 	},
 	{
 		title: "I decide",
-		note: "Calls that are mine.",
-		items: ["Parked payouts", "Stopping other jobs"],
+		note: "Decisions I handle myself.",
+		items: ["What to do with payouts held for review", "Whether to stop other jobs"],
 	},
 ];
 
@@ -36,7 +36,7 @@ export function Lanes(_: { alt?: string }) {
 					</section>
 				))}
 			</div>
-			<figcaption className="mt-2 font-ui text-xs">The S04E04 night desk, sorted by who makes each call.</figcaption>
+			<figcaption className="mt-2 font-ui text-xs">Who makes each decision in the S04E04 booking and payout job.</figcaption>
 		</figure>
 	);
 }

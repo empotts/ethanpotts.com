@@ -21,55 +21,55 @@ I just finished [MEGA.dev](https://mega.dev), a four-week cohort by Theo Browne,
 
 {/* TODO(Ethan): name the author you'd learned from, if you want to. */}
 
-I signed up because one of the authors had already taught me a lot about agents, and I wanted ideas I don't see at work: the cutting edge of agent development and product engineering. Six ideas stuck with me.
+I signed up because one of the authors had already taught me a lot about agents, and I wanted to see the cutting edge of agent development and product engineering, beyond what I see at work. Six ideas stuck with me.
 
 ## 1. How models actually work
 
-I liked going back to basics: what a model really does to produce an output, and what it can do on its own. Not much, it turns out. It predicts the next token, and "once a token is chosen, there's no way to remove it" (S01E01). It can't check a fact or open a file.
+I liked going back to basics: what a model can do on its own. A model writes one token at a time, and "once a token is chosen, there's no way to remove it" (S01E01). It can't check a fact or open a file.
 
-Agents and harnesses are what give it the tools to do real work. Click through the layers:
+The harness is the software around the model that lets it use tools. Click through the layers to see what each adds.
 
 <HarnessStack alt="Interactive: a model in the centre, wrapped by a harness (loop, context, permissions), then tools and environment (files, shell, browser, APIs), then signals (tests, checks, evals, a person). Each layer adds what the agent can do." />
 
-That changed how I think about a bad result. The question usually isn't "how do I word the prompt?" It's "which layer is missing something?"
+That changed how I think about a bad result. I start by asking which layer might be missing something.
 
 ## 2. Setup is the job
 
-The course hit this hard, and I think it's right. If you want an agent to do good work, give it the right setup: remove the barriers that stop it from gathering context, let it actually perform the work and run on its own, and give it clear signals about whether the work is good.
+The course kept coming back to setup, and I think it's right. Remove the barriers so an agent can gather the context it needs, do the work on its own, and get clear signals about how well it did.
 
-Most of my own stumbles were setup problems, not model problems. In S01E03 the course rejected my work more than a dozen times because my agent never asked for a ticket the course hands out at the start. The fix went into the instructions every agent reads, so every later challenge started with it.
+Setup tripped me up in S01E03. The course rejected my work more than a dozen times because my agent skipped a step at the start: asking the course for a ticket. I added that step to the instructions every agent reads, so it was in place for every later challenge.
 
-I tried the idea on the course itself, too. Agents kept a private archive of every lesson, running unattended each morning with checks at each step, and I sent the lessons and readings to my Kindle as EPUBs to read away from a screen.
+I used the same approach to keep up with the course. Agents kept a private archive of every lesson, running unattended each morning with checks at each step, and I sent the lessons and readings to my Kindle as EPUBs to read away from my computer.
 
 ## 3. Judgment versus plain code
 
-This is the question I think about most now: how to balance determinism and non-determinism. When should a model make the call, and when is a tool or a deterministic call the better choice? Here's one of my challenges sorted that way:
+The question I think about most now is how to balance determinism and non-determinism: where a model should make a judgment, and where code should follow a fixed rule. In S04E04, the “night desk” was a job I left running on its own to handle incoming booking updates and payouts. Here's how I divided up the decisions.
 
-<Lanes alt="Three columns. Code decides: acknowledge every event, spot repeats and conflicts, keep each booking in order, refuse risky changes, fall back if the model is slow. The model decides: work out what each event asks for, park anything unclear. I decide: parked payouts, stopping other jobs." />
+<Lanes alt="Three columns. Code confirms receipt, flags repeats and conflicts, handles updates in order for each booking, blocks risky changes and falls back if the model is slow. The model interprets requests and sets unclear ones aside. I decide what to do with payouts that need review and whether to stop other jobs." />
 
-The model's lane is the short one, and that's the point. For anything like an approval, "code, not the model, is responsible for letting the action through or rejecting it" (S04E01).
+I kept the model's list short. When an action needs approval, "code, not the model, is responsible for letting the action through or rejecting it" (S04E01).
 
-**Code mode** is my favorite idea from the whole course. Instead of loading dozens of tool definitions into the model's context, you give it two tools, find and execute, and let it write a small script against what's available. It saves context, and a good script can be saved and run again without the model at all.
+**Code mode** is my favorite idea from the whole course. Instead of loading dozens of tool definitions into the model's context, you give it two tools, find and execute, and let it write a small script against what's available. That leaves more room in the model's context. You can also save a good script and run it again without the model.
 
 ## 4. Test the outcome, not the activity
 
-Agents should test and verify their own work. But that's not enough. You also have to test the outcome. The same night desk took six tries:
+I want agents to check their own work, and I also want a test that tells me whether the result is right. The night desk took six tries.
 
-<NightDesk alt="Six nights of the S04E04 night desk. Night 1: an event never arrived and payouts failed on a new tax rule. Night 2: the event was missing again; another job reading the same events was stopped. Night 3: the event arrived but the run timed out. Night 4: another event went missing; a second job was stopped. Night 5: everything arrived but repeats were reported applied twice. Night 6: all 12 events handled and all 20 payouts passed." />
+<NightDesk alt="Six attempts at the unattended S04E04 job. Night 1: an update never arrived and payouts failed because of a new tax rule. Night 2: the same update was missing, and another job reading the updates was stopped. Night 3: the update arrived, but the run timed out. Night 4: another update went missing, and both jobs were stopped. Night 5: all updates arrived, but repeats were reported as applied twice. Night 6: all 12 updates were handled and all 20 payouts passed." />
 
-On night five every log line looked fine, and the result was still wrong. That's why evals stuck with me: "repeatable tests that run a model or agent against a set of defined cases and score the outputs" (S02E05). I liked seeing how they're structured, and how you can use an agent harness to evaluate an agent system. It's the thing I most want to build.
+On night five every log line looked fine, and the result was still wrong. That's why evals stuck with me: "repeatable tests that run a model or agent against a set of defined cases and score the outputs" (S02E05). I liked seeing how a harness can run those cases and score the results. That's what I most want to build.
 
 ## 5. Not a ticket taker
 
-The product side stood out because the layer of abstraction is different now. S03E01 says "our role isn't about writing code anymore," and I agree. The easy work is low-hanging fruit for an agent, and honestly a coding agent like Opus 5.5 is better than I am at a lot of it.
+The product lessons stood out because the layer of abstraction is different now. S03E01 says "our role isn't about writing code anymore," and I agree. The easy work is low-hanging fruit for an agent, and honestly a coding agent like Opus 5.5 is better than I am at a lot of it.
 
-So I'm not a ticket taker. I'm in charge of the agents doing the work, and my value is understanding the product and its users well enough to make the best choices about what they work on. Otherwise "agents will happily build the wrong things fast" (S03E04).
+So I'm not a ticket taker anymore. I direct the agents doing the work, and my job is to understand the product and its users well enough to decide what the agents should work on. Otherwise "agents will happily build the wrong things fast" (S03E04).
 
 ## 6. Still own it
 
 <Callout title="What doesn't change">
 
-We still have ownership, accountability and responsibility as engineers, and we still have to care about the intent behind the work. A two-way door is easy to undo. A one-way door (new primitives, data, money) deserves a lot more care.
+As engineers, we still have ownership, accountability and responsibility, and we need to care about the intent behind the work. Decisions we can easily undo are two-way doors. The one-way doors, like adding a building block the rest of the system will rely on or making hard-to-reverse decisions about data or money, deserve more care.
 
 </Callout>
 

@@ -10,25 +10,25 @@ const LAYERS = [
 		button: "Model alone",
 		label: "Model",
 		parts: "predicts the next token",
-		can: "Text in, text out. It writes one token at a time and can't take one back. It knows the world up to its training date and has no way to check anything.",
+		can: "Text in, text out. It writes one token at a time and can't take one back. It draws on its training and can't look anything up to check its answer.",
 	},
 	{
 		button: "+ Harness",
 		label: "Harness",
-		parts: "loop · context · compaction · permissions",
-		can: "A loop around the model. It keeps the thread, decides what goes into the context, trims it when it gets long, and decides which actions are allowed.",
+		parts: "loop · context · permissions",
+		can: "A loop around the model. It tracks the conversation, manages how much the model sees, and controls which actions are allowed.",
 	},
 	{
 		button: "+ Tools",
 		label: "Tools and environment",
 		parts: "files · shell · browser · APIs · sandbox",
-		can: "Now it can look things up, change things and run the code it writes. This is where an agent starts doing real work.",
+		can: "The agent can look up information, edit files and run the code it writes.",
 	},
 	{
 		button: "+ Signals",
 		label: "Signals",
 		parts: "tests · checks · logs · evals · a person",
-		can: "Now it can tell whether the work is good, not just whether it ran. The last signal is a person, for the calls that are theirs.",
+		can: "Checks show whether the work turned out as expected. A person can step in for decisions that need their judgment.",
 	},
 ];
 
