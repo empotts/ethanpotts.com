@@ -748,7 +748,10 @@ p, li { text-wrap: pretty; }
 .stage-line { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; }
 .stage-clock { fill: var(--bg); stroke: var(--fg); stroke-width: 2; }
 
-/* MEGA post: challenge loop, harness layers, decision lanes, night desk. */
+/* MEGA post: certificate flip, challenge loop, harness layers, decision lanes, night desk. */
+.cert-flip .dither-img { aspect-ratio: 1400 / 989; }
+.cert-flip-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cert-flip-hint { color: var(--accent); font-weight: 600; }
 .cl { container-type: inline-size; }
 .cl-row { display: flex; flex-direction: column; }
 .cl-item { display: flex; flex-direction: column; align-items: stretch; }

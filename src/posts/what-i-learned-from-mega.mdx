@@ -5,34 +5,30 @@ date: 2026-11-30
 tags: [AI agents, Product engineering, Learning]
 ---
 
+import { CertFlip } from "./components/mega/CertFlip";
 import { ChallengeLoop } from "./components/mega/ChallengeLoop";
 import { HarnessStack } from "./components/mega/HarnessStack";
 import { Lanes } from "./components/mega/Lanes";
 import { NightDesk } from "./components/mega/NightDesk";
 
-I just finished [MEGA.dev](https://mega.dev), a four-week cohort by Theo Browne, Angie Jones, Kent C. Dodds and John Lindquist. One idea kept coming up: the better coding agents get, the more the work moves to the system around them.
+I just finished [MEGA.dev](https://mega.dev), a four-week cohort on building with AI agents, taught by Theo Browne, Angie Jones, Kent C. Dodds and John Lindquist. One idea kept coming up: the better coding agents get, the more the work moves to the system around them.
 
 {/* excerpt */}
 
-<Figure src="/posts/what-i-learned-from-mega/certificate.jpg" alt="MEGA Developer certificate granted to Ethan Potts by MEGA.dev for completing the 4-week cohort program: twenty lessons, 20 hands-on challenges with 12 skill cards, 4 live workshops. Signed by Theo Browne, Angie Jones, Kent C. Dodds and John Lindquist. Program completed 20.11.2026, certificate ID 3d3d4920e6ca46." caption="MEGA Developer certificate, program completed November 20, 2026." />
+The course had 20 lessons, a hands-on challenge for each one, and four live workshops with Q&A. Each week had a theme:
 
-<InfoCard title="MEGA.dev Info" rows={[["Format", "4-week cohort"], ["Lessons", "20"], ["Challenges", "20 of 20 solved"], ["Skill cards", "12 of 12"], ["Completed", "Nov 20, 2026"]]} />
-
-<Figure src="/posts/what-i-learned-from-mega/certificate-skills.jpg" alt="Second page of the certificate, Acquired MEGA skills, in four modules. Core: building an agent loop, writing skills and AGENTS.md files, fixing agent mistakes in code and CI, portable skills, composing skills into PR workflows. Agents: memory and cache-friendly context, business rules in code, MCP servers, delegating to subagents, catching regressions with evals and traces. Product: primitives, agent briefs with clear proof, agentic labs, gating merges on evidence, closing feedback loops. Takeoff: running agents unattended with recovery paths, a portable control plane, supervising parallel teams, event triggers, distilling feedback into improvements." caption="Page two: the skills, across four modules." />
+- **Week 1, Core:** how models work, steering them with context, knowledge bases, harnesses and workflows.
+- **Week 2, Agents:** building an agent from its basic parts, then giving it more capabilities, teams of agents and reliability.
+- **Week 3, Product:** product engineering when agents write most of the code, turning intent into agent work, and checking that the result is right.
+- **Week 4, Takeoff:** systems that run on their own, recover from mistakes and improve over time.
 
 {/* TODO(Ethan): name the author you'd learned from, if you want to. */}
 
-I signed up because one of the authors had already taught me a lot about agents, and I wanted to see the cutting edge of agent development and product engineering, beyond what I see at work.
+I signed up because one of the authors had already taught me a lot about agents, and I wanted to see the cutting edge of agent development and product engineering, beyond what I see at work. I finished on November 20:
 
-## How the challenges work
+<CertFlip alt="The MEGA Developer certificate for Ethan Potts, completed November 20, 2026. Tap to flip between the front and the back, which lists the skills across four modules: Core, Agents, Product and Takeoff." />
 
-Each of the 20 challenges dropped my agent into a small, realistic job, like a support desk buried in bug reports or a rental host who needs bookings handled overnight. The course plays the other side: it hands over the task, then checks the result.
-
-I didn't solve them by hand. My job was to put the agent in a place where it could succeed, with the right access, tools, instructions and checks, and then let it work.
-
-<ChallengeLoop alt="How a challenge runs: the course hands over the task and files; I give the agent access, tools and instructions; the agent does the work, asking me only for my calls; the course checks the result. If it's not right, a hint and another try. If it's right, a debrief." />
-
-Two come up below. In **S01E03**, the agent sorted 412 support reports into GitHub issues and wrote a knowledge-base page. In **S04E04**, it ran a "night desk" for the host: a job left running on its own to handle booking updates, followed by 20 payouts.
+<InfoCard title="MEGA.dev Info" rows={[["Format", "4-week cohort"], ["Lessons", "20"], ["Challenges", "20 of 20 solved"], ["Skill cards", "12 of 12"], ["Completed", "Nov 20, 2026"]]} />
 
 ## What I took away
 
@@ -52,27 +48,17 @@ That changed how I think about a bad result. I start by asking which layer might
 
 The course kept coming back to setup, and I think it's right. Remove the barriers so an agent can gather the context it needs, do the work on its own, and get clear signals about how well it did.
 
-S01E03 showed me why. The course rejected the work more than a dozen times because the agent skipped one setup step: asking the course for a ticket at the start. I added it to the instructions every agent reads, and every later challenge started with it.
-
-I used the same approach to keep up with the course. Agents kept a private archive of every lesson, running unattended each morning with checks at each step, and I sent the lessons and readings to my Kindle as EPUBs to read away from my computer.
+I used that approach to keep up with the course itself. Agents kept a private archive of every lesson, running unattended each morning with checks at each step, and I sent the lessons and readings to my Kindle as EPUBs to read away from my computer.
 
 ### 3. Judgment versus plain code
 
-The question I think about most now is how to balance determinism and non-determinism: where a model should make a judgment, and where code should follow a fixed rule. Here's how the S04E04 night desk split its decisions:
-
-<Lanes alt="Three columns. Code confirms receipt, flags repeats and conflicts, handles updates in order for each booking, blocks risky changes and falls back if the model is slow. The model interprets requests and sets unclear ones aside. I decide what to do with payouts that need review and whether to stop other jobs." />
-
-I kept the model's list short. When an action needs approval, "code, not the model, is responsible for letting the action through or rejecting it" (S04E01).
+The question I think about most now is how to balance determinism and non-determinism: where a model should make a judgment, and where code should follow a fixed rule. When an action needs approval, "code, not the model, is responsible for letting the action through or rejecting it" (S04E01).
 
 **Code mode** is my favorite idea from the whole course. Instead of loading dozens of tool definitions into the model's context, you give it two tools, find and execute, and let it write a small script against what's available. That leaves more room in the model's context. You can also save a good script and run it again without the model.
 
 ### 4. Test the outcome, not the activity
 
-I want agents to check their own work, and I also want a test that tells me whether the result is right. The night desk took six tries to get right:
-
-<NightDesk alt="Six attempts at the unattended S04E04 job. Night 1: an update never arrived and payouts failed because of a new tax rule. Night 2: the same update was missing, and another job reading the updates was stopped. Night 3: the update arrived, but the run timed out. Night 4: another update went missing, and both jobs were stopped. Night 5: all updates arrived, but repeats were reported as applied twice. Night 6: all 12 updates were handled and all 20 payouts passed." />
-
-On night five every log line looked fine, and the result was still wrong. That's why evals stuck with me: "repeatable tests that run a model or agent against a set of defined cases and score the outputs" (S02E05). I liked seeing how a harness can run those cases and score the results. That's what I most want to build.
+I want agents to check their own work, and I also want a test that tells me whether the result is right. That's why evals stuck with me: "repeatable tests that run a model or agent against a set of defined cases and score the outputs" (S02E05). I liked seeing how a harness can run those cases and score the results. That's what I most want to build.
 
 ### 5. Not a ticket taker
 
@@ -87,6 +73,28 @@ So I'm not a ticket taker anymore. I direct the agents doing the work, and my jo
 As engineers, we still have ownership, accountability and responsibility, and we need to care about the intent behind the work. Decisions we can easily undo are two-way doors. The one-way doors, like adding a building block the rest of the system will rely on or making hard-to-reverse decisions about data or money, deserve more care.
 
 </Callout>
+
+## How the challenges work
+
+Each challenge dropped my agent into a small, realistic job, like a support desk buried in bug reports or a rental host who needs bookings handled overnight. The course plays the other side: it hands over the task, then checks the result.
+
+I didn't solve them by hand. My job was to put the agent in a place where it could succeed, with the right access, tools, instructions and checks, and then let it work.
+
+<ChallengeLoop alt="How a challenge runs: the course hands over the task and files; I give the agent access, tools and instructions; the agent does the work, asking me only for my calls; the course checks the result. If it's not right, a hint and another try. If it's right, a debrief." />
+
+### S01E03: a missing first step
+
+The agent had to sort 412 support reports into GitHub issues and write a knowledge-base page. The course rejected the work more than a dozen times, because the agent skipped one setup step: asking the course for a ticket at the start. I added that step to the instructions every agent reads, and every later challenge started with it.
+
+### S04E04: leave it running
+
+The agent ran a "night desk" for the host: a job left running on its own to handle booking updates overnight, followed by 20 payouts. Here's who made each decision:
+
+<Lanes alt="Three columns. Code confirms receipt, flags repeats and conflicts, handles updates in order for each booking, blocks risky changes and falls back if the model is slow. The model interprets requests and sets unclear ones aside. I decide what to do with payouts that need review and whether to stop other jobs." />
+
+It took six nights to get right. On night five every log line looked fine, and the result was still wrong:
+
+<NightDesk alt="Six attempts at the unattended S04E04 job. Night 1: an update never arrived and payouts failed because of a new tax rule. Night 2: the same update was missing, and another job reading the updates was stopped. Night 3: the update arrived, but the run timed out. Night 4: another update went missing, and both jobs were stopped. Night 5: all updates arrived, but repeats were reported as applied twice. Night 6: all 12 updates were handled and all 20 payouts passed." />
 
 ## What I'm taking to work
 
