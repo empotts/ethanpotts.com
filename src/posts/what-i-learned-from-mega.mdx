@@ -7,9 +7,9 @@ tags: [AI agents, Product engineering, Learning]
 
 import { CertFlip } from "./components/mega/CertFlip";
 import { ChallengeLoop } from "./components/mega/ChallengeLoop";
+import { DeskWiring } from "./components/mega/DeskWiring";
 import { HarnessStack } from "./components/mega/HarnessStack";
 import { Lanes } from "./components/mega/Lanes";
-import { NightDesk } from "./components/mega/NightDesk";
 
 I just finished [MEGA.dev](https://mega.dev), a four-week cohort on building with AI agents, taught by Theo Browne, Angie Jones, Kent C. Dodds and John Lindquist. One idea kept coming up: the better coding agents get, the more the work moves to the system around them.
 
@@ -88,13 +88,13 @@ The agent had to sort 412 support reports into GitHub issues and write a knowled
 
 ### S04E04: leave it running
 
-The agent ran a "night desk" for the host: a job left running on its own to handle booking updates overnight, followed by 20 payouts. Here's who made each decision:
+The agent ran a "night desk" for the host: a job left running on its own to handle booking updates overnight, followed by 20 payouts. This is how it was wired:
+
+<DeskWiring alt="How the night desk was wired. The course sends booking updates through the night. A poller, plain code running as a background service, confirms each update, spots repeats and keeps each booking in order. The model reads the update and works out what it asks for, setting unclear requests aside; if it takes over 75 seconds, plain code answers instead. A code check refuses any change the update didn't ask for or that came from a guest message. Every update gets a result within two minutes. In the morning a payout batch pays booked nights minus refunds and flags bookings with updates set aside, and I decide those payouts." />
+
+And who made each decision:
 
 <Lanes alt="Three columns. Code confirms receipt, flags repeats and conflicts, handles updates in order for each booking, blocks risky changes and falls back if the model is slow. The model interprets requests and sets unclear ones aside. I decide what to do with payouts that need review and whether to stop other jobs." />
-
-It took six nights to get right. On night five every log line looked fine, and the result was still wrong:
-
-<NightDesk alt="Six attempts at the unattended S04E04 job. Night 1: an update never arrived and payouts failed because of a new tax rule. Night 2: the same update was missing, and another job reading the updates was stopped. Night 3: the update arrived, but the run timed out. Night 4: another update went missing, and both jobs were stopped. Night 5: all updates arrived, but repeats were reported as applied twice. Night 6: all 12 updates were handled and all 20 payouts passed." />
 
 ## What I'm taking to work
 

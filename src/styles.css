@@ -441,15 +441,6 @@ p, li { text-wrap: pretty; }
 @keyframes cursor-blink {
 	50% { opacity: 0; }
 }
-.nd-list { display: grid; gap: 0; margin: 0; border-left: 2px solid var(--fg); margin-left: 0.7rem; }
-.nd-list > .nd-row { position: relative; display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.25rem 0.75rem; margin: 0; padding: 0.55rem 0 0.55rem 1.4rem; font-family: var(--font-ui); font-size: 13px; line-height: 1.4; }
-.nd-badge { position: absolute; left: -0.75rem; top: 0.5rem; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 2px solid var(--fg); border-radius: 999px; background: color-mix(in srgb, var(--rose) 35%, var(--bg)); font-size: 12px; font-weight: 700; }
-.nd-row[data-pass] .nd-badge { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-.nd-night { font-weight: 600; }
-.nd-body { display: grid; gap: 0.15rem; }
-.nd-fix { padding-left: 0.6rem; border-left: 3px solid var(--accent); }
-.nd-row[data-pass] .nd-fix { border-left: 0; padding-left: 0; font-weight: 600; }
-@media (max-width: 480px) { .nd-list > .nd-row { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {
 	[data-theme] body::after,
@@ -748,7 +739,7 @@ p, li { text-wrap: pretty; }
 .stage-line { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; }
 .stage-clock { fill: var(--bg); stroke: var(--fg); stroke-width: 2; }
 
-/* MEGA post: certificate flip, challenge loop, harness layers, decision lanes, night desk. */
+/* MEGA post: certificate flip, challenge loop, harness layers, decision lanes, desk wiring. */
 .cert-stack { aspect-ratio: 1400 / 989; background: var(--bg); }
 /* Two stacked faces. The hidden one waits blurred and transparent; a flip blurs one into the other. */
 .cert-face { position: absolute; inset: 0; z-index: 0; opacity: 0; filter: blur(8px); transition: opacity 0s linear 0.52s, filter 0.52s var(--ease-soft); }
@@ -839,7 +830,23 @@ p, li { text-wrap: pretty; }
 
 
 /* MEGA diagrams: parts stagger in when the figure scrolls into view (useReveal). */
-[data-reveal]:not([data-in]) :is(.cl-item, .cl-ends, .lanes-col, .lanes-col li, .nd-row) { opacity: 0; }
+/* Desk wiring: a rail down the left; once in, a dot runs along it, one update's trip through the desk. */
+.dw-list { position: relative; display: grid; gap: 0.5rem; margin: 0 0 0 0.6rem; padding-left: 1.4rem !important; border-left: 2px solid var(--fg); }
+.dw-step { position: relative; display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.6rem; align-items: baseline; padding: 0.5rem 0.7rem; border: 2px solid var(--fg); background: var(--bg); font-family: var(--font-ui); font-size: 13px; line-height: 1.4; }
+.dw-step::before { content: ""; position: absolute; left: calc(-1.4rem - 7px); top: 0.85rem; width: 12px; height: 12px; border: 2px solid var(--fg); border-radius: 999px; background: var(--bg); }
+.dw-step[data-who="Model"] { background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+.dw-step[data-who="Me"] { background: color-mix(in srgb, var(--rose) 16%, var(--bg)); }
+.dw-who { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+.dw-step[data-who="Me"] .dw-who { color: var(--rose); }
+.dw-step[data-who="Course"] .dw-who { color: inherit; opacity: 0.7; }
+.dw-body strong { font-weight: 600; }
+.dw-aside { display: block; margin-top: 0.25rem; font-size: 12px; opacity: 0.8; }
+.dw-list::after { content: ""; position: absolute; left: -7px; top: 0; width: 12px; height: 12px; border-radius: 999px; background: var(--accent); opacity: 0; }
+[data-in] .dw-list::after { animation: dw-run 7s ease-in-out 2.4s infinite; }
+@keyframes dw-run { 0% { top: 0; opacity: 0; } 5% { opacity: 1; } 80% { top: calc(100% - 12px); opacity: 1; } 88%, 100% { top: calc(100% - 12px); opacity: 0; } }
+[data-in] .dw-step { animation: rise-in 0.4s var(--ease-soft) both; animation-delay: calc(var(--i) * 0.28s); }
+@media (max-width: 480px) { .dw-step { grid-template-columns: 1fr; gap: 0.15rem; } }
+[data-reveal]:not([data-in]) :is(.cl-item, .cl-ends, .lanes-col, .lanes-col li, .dw-step) { opacity: 0; }
 [data-in] .cl-item { animation: rise-in 0.5s var(--ease-soft) both; animation-delay: calc(var(--i) * 0.28s); }
 [data-in] .cl-ends { animation: rise-in 0.5s var(--ease-soft) 1.2s both; }
 /* Once in, a highlight walks the loop: course, me, agent, course. */
@@ -848,12 +855,6 @@ p, li { text-wrap: pretty; }
 [data-in] .lanes-col { animation: rise-in 0.5s var(--ease-soft) both; animation-delay: calc(var(--i) * 0.2s); }
 [data-in] .lanes-col li { animation: lanes-item 0.35s var(--ease-soft) both; animation-delay: calc(0.45s + var(--i) * 0.2s + var(--j) * 0.09s); }
 @keyframes lanes-item { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
-/* Night desk: one night at a time, each badge popping as it lands; the last one lands bigger. */
-[data-in] .nd-row { animation: rise-in 0.4s var(--ease-soft) both; animation-delay: calc(var(--i) * 0.32s); }
-[data-in] .nd-badge { animation: nd-pop 0.35s var(--ease-soft) both; animation-delay: calc(0.15s + var(--i) * 0.32s); }
-[data-in] .nd-row[data-pass] .nd-badge { animation: nd-win 0.6s var(--ease-soft) both; animation-delay: calc(0.15s + var(--i) * 0.32s); }
-@keyframes nd-pop { from { transform: scale(0.4); } to { transform: none; } }
-@keyframes nd-win { 0% { transform: scale(0.4); } 60% { transform: scale(1.35); } 100% { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
 	.net-packet { display: none; }
