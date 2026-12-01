@@ -749,7 +749,16 @@ p, li { text-wrap: pretty; }
 .stage-clock { fill: var(--bg); stroke: var(--fg); stroke-width: 2; }
 
 /* MEGA post: certificate flip, challenge loop, harness layers, decision lanes, night desk. */
-.cert-flip .dither-img { aspect-ratio: 1400 / 989; }
+.cert-stack { aspect-ratio: 1400 / 989; background: var(--bg); }
+/* Two stacked faces. The hidden one waits blurred and transparent; a flip blurs one into the other. */
+.cert-face { position: absolute; inset: 0; z-index: 0; opacity: 0; filter: blur(8px); transition: opacity 0s linear 0.52s, filter 0.52s var(--ease-soft); }
+/* The incoming face sits on top and fades in sharpening; the outgoing one blurs underneath, then drops out. */
+.cert-face[data-on] { z-index: 1; opacity: 1; filter: none; transition: opacity 0.52s var(--ease-soft), filter 0.52s var(--ease-soft); }
+.cert-face img { object-fit: cover; opacity: 0; }
+.cert-face[data-ready] img { opacity: 1; }
+.cert-face[data-stage="1"] .dither-one,
+.cert-face[data-stage="2"] .dither-one,
+.cert-face[data-stage="2"] .dither-two { opacity: 0; }
 .cert-flip-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .cert-flip-hint { color: var(--accent); font-weight: 600; }
 .cl { container-type: inline-size; }
@@ -831,6 +840,7 @@ p, li { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
 	.net-packet { display: none; }
+	.cert-face, .cert-face .dither-layer { transition: none; }
 	.hs-ring[data-new], .hs-core, .hs-flow[data-side="out"] .hs-sample { animation: none; }
 	.hs-ghost { display: none; }
 	.draft-wind animate { display: none; }
