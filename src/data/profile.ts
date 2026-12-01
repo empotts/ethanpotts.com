@@ -330,7 +330,7 @@ export const skills = {
 export const seasonFrames: number | null = null;
 
 export const currently = [
-	{ label: "Building", value: "AI dispute workflows" },
+	{ label: "Building", value: "Evals for agent systems" },
 	{ label: "Learning", value: "AI engineering" },
 	{ label: "Photographing", value: "Razorback game days" },
 ];
