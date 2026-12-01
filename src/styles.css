@@ -773,14 +773,41 @@ p, li { text-wrap: pretty; }
 	.cl-arrow-right { display: inline; }
 }
 .hs .btn[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-.hs-ring { border: 2px dashed color-mix(in srgb, var(--fg) 30%, var(--bg)); padding: 0.4rem 0.6rem 0.6rem; color: color-mix(in srgb, var(--fg) 40%, var(--bg)); transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
-.hs-ring[data-on] { border-style: solid; border-color: var(--fg); color: var(--fg); background: color-mix(in srgb, var(--sky) 10%, var(--bg)); }
-.hs-ring .hs-ring[data-on] { background: var(--bg); }
-.hs-core[data-on] { background: color-mix(in srgb, var(--accent) 22%, var(--bg)); border-width: 3px; text-align: center; padding-block: 1rem; }
+.hs { container-type: inline-size; }
+.hs-next { margin-left: auto; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hs-system { display: flex; flex-direction: column; align-items: stretch; }
+.hs-rings { flex: 1; min-width: 0; }
+.hs-ring { border: 2px solid var(--fg); padding: 0.4rem 0.6rem 0.6rem; color: var(--fg); background: var(--bg); }
+.hs-rings > .hs-ring:not(.hs-core) { background: color-mix(in srgb, var(--sky) 10%, var(--bg)); }
+.hs-ring[data-new] { animation: hs-wrap 0.45s ease-out; }
+.hs-core { background: color-mix(in srgb, var(--accent) 22%, var(--bg)) !important; border-width: 3px; text-align: center; padding-block: 1rem; }
 .hs-label { margin: 0 0 0.4rem; font: 12px/1.35 var(--font-ui); }
 .hs-label strong { font-weight: 600; font-size: 13px; }
 .hs-label span { white-space: normal; }
 .hs-core .hs-label { margin: 0; }
+.hs-flow { font-family: var(--font-ui); text-align: center; }
+.hs-flow-title { margin: 0 0 0.3rem; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+.hs-flow[data-side="out"] .hs-flow-title { color: var(--rose); }
+.hs-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; margin: 0; }
+.hs-chip { padding: 0.15rem 0.5rem; border: 1px solid color-mix(in srgb, var(--fg) 35%, var(--bg)); font-size: 12px; line-height: 1.35; animation: hs-chip 0.35s ease-out both; }
+.hs-chip[data-fresh] { border-color: var(--fg); background: color-mix(in srgb, var(--accent) 18%, var(--bg)); font-weight: 600; }
+.hs-flow[data-side="out"] .hs-chip[data-fresh] { background: color-mix(in srgb, var(--rose) 18%, var(--bg)); }
+.hs-chip:nth-child(2) { animation-delay: 0.05s; } .hs-chip:nth-child(3) { animation-delay: 0.1s; } .hs-chip:nth-child(n+4) { animation-delay: 0.15s; }
+/* The pipe between the edge and the system: a line with a packet moving along it. */
+.hs-pipe { position: relative; align-self: center; width: 2px; height: 2.4rem; margin: 0.3rem 0; background: color-mix(in srgb, var(--fg) 30%, var(--bg)); overflow: hidden; }
+.hs-pipe::after { content: ""; position: absolute; left: -2px; top: 0; width: 6px; height: 6px; background: var(--accent); animation: hs-down 1.2s linear infinite; }
+.hs-system > .hs-pipe:last-of-type::after { background: var(--rose); }
+@keyframes hs-wrap { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@keyframes hs-chip { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes hs-down { from { transform: translateY(-6px); } to { transform: translateY(2.4rem); } }
+@keyframes hs-right { from { transform: translateX(-6px); } to { transform: translateX(2.4rem); } }
+@container (min-width: 640px) {
+	.hs-system { flex-direction: row; align-items: center; }
+	.hs-flow { flex: 0 0 9.5rem; text-align: left; }
+	.hs-chips { flex-direction: column; align-items: flex-start; }
+	.hs-pipe { width: 2.4rem; height: 2px; margin: 0 0.4rem; }
+	.hs-pipe::after { top: -2px; left: 0; animation-name: hs-right; }
+}
 
 
 .lanes { container-type: inline-size; }
@@ -796,6 +823,8 @@ p, li { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
 	.net-packet { display: none; }
+	.hs-pipe::after { display: none; }
+	.hs-ring[data-new], .hs-chip { animation: none; }
 	.draft-wind animate { display: none; }
 	.draft-rider, .draft-lane { transition: none; }
 }

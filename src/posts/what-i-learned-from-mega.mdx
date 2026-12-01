@@ -38,9 +38,9 @@ These are the six ideas I keep coming back to.
 
 I liked going back to basics: what a model can do on its own. A model writes one token at a time, and "once a token is chosen, there's no way to remove it" (S01E01). It can't check a fact or open a file.
 
-The harness is the software around the model that lets it use tools. Click through the layers to see what each adds.
+The harness is the software around the model that lets it use tools. Start with the model alone, then add each layer and watch what goes in and comes out change.
 
-<HarnessStack alt="Interactive: a model in the centre, wrapped by a harness (loop, context, permissions), then tools and environment (files, shell, browser, APIs), then signals (tests, checks, evals, a person). Each layer adds what the agent can do." />
+<HarnessStack alt="Interactive: starts with a model alone, prompt text in and one token at a time out. Adding a harness (loop, context, permissions) takes your request and the conversation in, and puts a reply or a tool call out. Adding tools and environment brings in files, command output and web data, and puts out edited files and commands run. Adding signals brings in test results, logs and a person's review, and puts out checked work and questions for a person." />
 
 That changed how I think about a bad result. I start by asking which layer might be missing something.
 
