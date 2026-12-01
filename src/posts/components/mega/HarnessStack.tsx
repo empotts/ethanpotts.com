@@ -11,52 +11,89 @@ const LAYERS = [
 		button: "Model alone",
 		label: "Model",
 		parts: "predicts the next token",
-		in: ["Prompt text"],
-		out: ["The next token, one at a time"],
+		in: [{ tag: "tokens", tokens: ["The", " cat", " sat", " on", " the"] }],
+		out: [{ tag: "next token", tokens: [" mat"] }],
 		can: "Text in, text out. It writes one token at a time and can't take one back. It draws on its training and can't look anything up to check its answer.",
 	},
 	{
 		button: "+ Harness",
 		label: "Harness",
 		parts: "loop · context · permissions",
-		in: ["Your request", "The conversation so far"],
-		out: ["A reply", "A tool call"],
+		in: [{ tag: "you", text: "Fix the failing login test" }],
+		out: [
+			{ tag: "tool call", text: 'read_file("login.test.ts")' },
+			{ tag: "reply", text: "The test expects a 200, but login now redirects." },
+		],
 		can: "A loop around the model. It tracks the conversation, manages how much the model sees, and controls which actions are allowed.",
 	},
 	{
 		button: "+ Tools",
 		label: "Tools and environment",
 		parts: "files · shell · browser · APIs · sandbox",
-		in: ["Files and command output", "Web pages and API data"],
-		out: ["Edited files", "Commands run"],
+		in: [
+			{ tag: "file", text: "expect(res.status).toBe(200)" },
+			{ tag: "shell", text: "1 failed, 41 passed" },
+		],
+		out: [
+			{ tag: "edit", text: "- toBe(200)\n+ toBe(302)" },
+			{ tag: "run", text: "$ pnpm test" },
+		],
 		can: "The agent can look up information, edit files and run the code it writes.",
 	},
 	{
 		button: "+ Signals",
 		label: "Signals",
 		parts: "tests · checks · logs · evals · a person",
-		in: ["Test results and logs", "A person's review"],
-		out: ["Checked work", "Questions for a person"],
+		in: [
+			{ tag: "tests", text: "✓ 42 passed" },
+			{ tag: "review", text: "Looks good. Ship it." },
+		],
+		out: [
+			{ tag: "result", text: "PR ready, with the test run attached" },
+			{ tag: "question", text: "OK to change the redirect for everyone?" },
+		],
 		can: "Checks show whether the work turned out as expected. A person can step in for decisions that need their judgment.",
 	},
 ];
 
-/** What crosses the system's edge at a level. Once there's a harness, the raw prompt is built inside it. */
-function flows(level: number, side: "in" | "out") {
-	const from = level === 0 ? 0 : 1;
-	return LAYERS.slice(from, level + 1).flatMap((l, i) => l[side].map((text) => ({ text, fresh: from + i === level })));
-}
+type Sample = { tag: string; text?: string; tokens?: string[] };
 
+/** Example traffic across the system's edge at this layer: a login test being fixed. */
 function Flow({ level, side }: { level: number; side: "in" | "out" }) {
+	const samples: Sample[] = LAYERS[level][side];
 	return (
 		<div className="hs-flow" data-side={side}>
 			<p className="hs-flow-title">{side === "in" ? "In" : "Out"}</p>
-			<ul className="hs-chips !list-none !p-0">
-				{flows(level, side).map((c) => (
-					<li key={`${level}-${c.text}`} className="hs-chip" data-fresh={c.fresh ? "" : undefined}>
-						{c.text}
-					</li>
-				))}
+			<ul className="hs-samples !list-none !p-0" key={level}>
+				{samples.map((x, i) => {
+					const body = (
+						<>
+							<span className="hs-tag">{x.tag}</span>
+							{x.tokens ? (
+								<span className="hs-toks">
+									{x.tokens.map((t, j) => (
+										<span key={j} className="hs-tok">
+											{t.replace(/^ /, "␣")}
+										</span>
+									))}
+								</span>
+							) : (
+								<code className="hs-text">{x.text}</code>
+							)}
+						</>
+					);
+					return (
+						<li key={i} className="hs-sample" style={{ animationDelay: `${i * 0.12}s` }}>
+							{body}
+							{/* On the way in, a copy travels into the box while the original stays readable. */}
+							{side === "in" && (
+								<span className="hs-sample hs-ghost" aria-hidden style={{ animationDelay: `${i * 0.12}s` }}>
+									{body}
+								</span>
+							)}
+						</li>
+					);
+				})}
 			</ul>
 		</div>
 	);
@@ -80,7 +117,7 @@ export function HarnessStack(_: { alt?: string }) {
 	return (
 		<figure
 			className="hs not-prose my-8"
-			aria-label="Interactive: starts with a model alone, text in and text out. Add a harness, then tools and environment, then signals. Each layer changes what goes into the system and what comes out."
+			aria-label="Interactive: starts with a model alone, tokens in and one next token out. Add a harness, then tools and environment, then signals. Each layer shows example inputs and outputs from fixing a failing login test."
 		>
 			<div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Layers to show">
 				{LAYERS.map((l, i) => (

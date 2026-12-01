@@ -788,25 +788,33 @@ p, li { text-wrap: pretty; }
 .hs-flow { font-family: var(--font-ui); text-align: center; }
 .hs-flow-title { margin: 0 0 0.3rem; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
 .hs-flow[data-side="out"] .hs-flow-title { color: var(--rose); }
-.hs-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; margin: 0; }
-.hs-chip { padding: 0.15rem 0.5rem; border: 1px solid color-mix(in srgb, var(--fg) 35%, var(--bg)); font-size: 12px; line-height: 1.35; animation: hs-chip 0.35s ease-out both; }
-.hs-chip[data-fresh] { border-color: var(--fg); background: color-mix(in srgb, var(--accent) 18%, var(--bg)); font-weight: 600; }
-.hs-flow[data-side="out"] .hs-chip[data-fresh] { background: color-mix(in srgb, var(--rose) 18%, var(--bg)); }
-.hs-chip:nth-child(2) { animation-delay: 0.05s; } .hs-chip:nth-child(3) { animation-delay: 0.1s; } .hs-chip:nth-child(n+4) { animation-delay: 0.15s; }
+.hs-samples { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 0; }
+.hs-system { --hs-dx: 0px; --hs-dy: 5rem; }
+.hs-sample { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; max-width: 100%; padding: 0.3rem 0.5rem; border: 1px solid var(--fg); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); text-align: left; }
+/* One 4s cycle: inputs travel into the box, the model works, outputs come out. */
+.hs-ghost { position: absolute; inset: -1px; display: flex; z-index: 1; pointer-events: none; animation: hs-in 4s ease-in infinite both; }
+.hs-rings { position: relative; z-index: 2; }
+.hs-flow[data-side="out"] .hs-sample { z-index: 1; animation: hs-out 4s ease-out infinite both; }
+.hs-core { animation: hs-think 4s ease-in-out infinite; }
+.hs-flow[data-side="out"] .hs-sample { background: color-mix(in srgb, var(--rose) 12%, var(--bg)); }
+.hs-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
+.hs-text { font: 12px/1.4 var(--font-ui); white-space: pre-wrap; background: none; padding: 0 !important; border: 0 !important; }
+.hs-ghost .hs-text { white-space: pre; }
+.hs-toks { display: flex; flex-wrap: wrap; gap: 3px; }
+.hs-tok { padding: 0 0.3rem; border: 1px dashed var(--fg); font: 12px/1.6 var(--font-ui); white-space: pre; background: var(--bg); }
+.hs-flow[data-side="out"] .hs-tok { border-style: solid; border-color: var(--rose); font-weight: 600; }
 /* The pipe between the edge and the system: a line with a packet moving along it. */
 .hs-pipe { position: relative; align-self: center; width: 2px; height: 2.4rem; margin: 0.3rem 0; background: color-mix(in srgb, var(--fg) 30%, var(--bg)); overflow: hidden; }
-.hs-pipe::after { content: ""; position: absolute; left: -2px; top: 0; width: 6px; height: 6px; background: var(--accent); animation: hs-down 1.2s linear infinite; }
-.hs-system > .hs-pipe:last-of-type::after { background: var(--rose); }
 @keyframes hs-wrap { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
-@keyframes hs-chip { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@keyframes hs-down { from { transform: translateY(-6px); } to { transform: translateY(2.4rem); } }
-@keyframes hs-right { from { transform: translateX(-6px); } to { transform: translateX(2.4rem); } }
+@keyframes hs-in { 0%, 8% { opacity: 0; transform: none; } 14% { opacity: 1; transform: none; } 40% { opacity: 0.9; transform: translate(var(--hs-dx), var(--hs-dy)) scale(0.9); } 45%, 100% { opacity: 0; transform: translate(var(--hs-dx), var(--hs-dy)) scale(0.9); } }
+@keyframes hs-out { 0%, 52% { opacity: 0; transform: translate(calc(-1 * var(--hs-dx)), calc(-1 * var(--hs-dy))) scale(0.9); } 58% { opacity: 0.9; } 72%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes hs-think { 0%, 40%, 58%, 100% { box-shadow: none; } 46% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); } }
 @container (min-width: 640px) {
 	.hs-system { flex-direction: row; align-items: center; }
 	.hs-flow { flex: 0 0 9.5rem; text-align: left; }
-	.hs-chips { flex-direction: column; align-items: flex-start; }
+	.hs-samples { flex-direction: column; align-items: flex-start; }
 	.hs-pipe { width: 2.4rem; height: 2px; margin: 0 0.4rem; }
-	.hs-pipe::after { top: -2px; left: 0; animation-name: hs-right; }
+	.hs-system { --hs-dx: 7rem; --hs-dy: 0px; }
 }
 
 
@@ -823,8 +831,8 @@ p, li { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
 	.net-packet { display: none; }
-	.hs-pipe::after { display: none; }
-	.hs-ring[data-new], .hs-chip { animation: none; }
+	.hs-ring[data-new], .hs-core, .hs-flow[data-side="out"] .hs-sample { animation: none; }
+	.hs-ghost { display: none; }
 	.draft-wind animate { display: none; }
 	.draft-rider, .draft-lane { transition: none; }
 }

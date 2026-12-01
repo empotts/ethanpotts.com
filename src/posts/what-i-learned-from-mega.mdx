@@ -40,7 +40,7 @@ I liked going back to basics: what a model can do on its own. A model writes one
 
 The harness is the software around the model that lets it use tools. Start with the model alone, then add each layer and watch what goes in and comes out change.
 
-<HarnessStack alt="Interactive: starts with a model alone, prompt text in and one token at a time out. Adding a harness (loop, context, permissions) takes your request and the conversation in, and puts a reply or a tool call out. Adding tools and environment brings in files, command output and web data, and puts out edited files and commands run. Adding signals brings in test results, logs and a person's review, and puts out checked work and questions for a person." />
+<HarnessStack alt="Interactive, using the example of fixing a failing login test. Model alone: tokens like The, cat, sat, on, the go in, and one next token, mat, comes out. Add a harness (loop, context, permissions): your request goes in, and a tool call or a reply comes out. Add tools and environment: file contents and test output go in, and an edit and a command come out. Add signals: passing tests and a review go in, and a ready pull request or a question for a person comes out." />
 
 That changed how I think about a bad result. I start by asking which layer might be missing something.
 
