@@ -11,7 +11,7 @@ const STEPS = [
 	{ who: "sync-github", title: "Example repos", does: "Mirrors linked repos as verified Git bundles and snapshots.", guard: "Never runs the downloaded code." },
 	{ who: "reading_list.py", title: "Reading checklist", does: "Pulls the external links into one deduplicated list.", guard: "Keeps the boxes I've already checked." },
 	{ who: "publish.py", title: "Private push", does: "Uploads the archive files to a private repo.", guard: "Checks the destination is private first." },
-	{ who: "me, later", title: "Kindle", does: "Lessons and readings became EPUBs I could read away from a screen.", guard: "" },
+	{ who: "me, later", title: "Kindle", does: "Lessons and readings became EPUBs, sent to my Kindle to read away from a screen.", guard: "" },
 ];
 
 export function ArchivePipeline(_: { alt?: string }) {

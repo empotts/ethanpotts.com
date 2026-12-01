@@ -23,9 +23,11 @@ One of the authors had already taught me a lot about working with agents, and th
 
 ## The first agent system I built kept the course
 
-Early in the course, I had agents keeping a private archive of the course. Every morning a scheduled task opened the lessons page and saved each lesson and transcript. Each new version got a hash, the private diagrams became offline HTML, and the example repos became Git bundles. Then it all went to a private repo. Later I turned the lessons and readings into Kindle books so I could read away from my desk.
+Early in the course, I had agents keeping a private archive of the course. Every morning a scheduled task opened the lessons page and saved each lesson and transcript. Each new version got a hash, the private diagrams became offline HTML, and the example repos became Git bundles. Then it all went to a private repo.
 
-<ArchivePipeline alt="The archive pipeline, eight steps: a 9 AM scheduled check, Markdown capture, saving versions with SHA-256 hashes, offline diagrams, example repos as Git bundles, a reading checklist that keeps my progress, a push to a private repo, and Kindle books. Under each step is the rule that keeps it safe, such as never running downloaded code." />
+The archive wasn't just a backup. I turned the lessons and the external readings into EPUBs and sent them to my Kindle, so I could read the course away from a screen and come back to it later.
+
+<ArchivePipeline alt="The archive pipeline, eight steps: a 9 AM scheduled check, Markdown capture, saving versions with SHA-256 hashes, offline diagrams, example repos as Git bundles, a reading checklist that keeps my progress, a push to a private repo, and EPUBs sent to my Kindle. Under each step is the rule that keeps it safe, such as never running downloaded code." />
 
 On paper it's housekeeping. Looking back, it's the whole course in miniature. It runs unattended. Plain scripts do the work, and an agent only steers them. Every step has a check and a way to recover: a login page counts as a failed run, not as "no new lessons," and a failed capture leaves the last good copy alone. And there's a hard limit on what it can touch. It never runs the code it downloads, and it won't push anywhere that isn't private. By the end it had made 26 commits, from October 29 to November 20.
 
