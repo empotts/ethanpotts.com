@@ -8,6 +8,7 @@ tags: [AI agents, Product engineering, Learning]
 import { HarnessStack } from "./components/mega/HarnessStack";
 import { Lanes } from "./components/mega/Lanes";
 import { NightDesk } from "./components/mega/NightDesk";
+import { Takeaways } from "./components/mega/Takeaways";
 
 I just finished [MEGA.dev](https://mega.dev), a four-week cohort by Theo Browne, Angie Jones, Kent C. Dodds and John Lindquist. One idea kept coming up: the better coding agents get, the more the work moves to the system around them.
 
@@ -21,25 +22,31 @@ I just finished [MEGA.dev](https://mega.dev), a four-week cohort by Theo Browne,
 
 {/* TODO(Ethan): name the author you'd learned from, if you want to. */}
 
-I signed up because one of the authors had already taught me a lot about agents, and I wanted ideas I don't see at work.
+I signed up because one of the authors had already taught me a lot about agents, and I wanted ideas I don't see at work: the cutting edge of agent development and product engineering.
+
+## What I took away
+
+<Takeaways alt="Six takeaways: how models actually work; setup is the job; judgment vs. plain code, with code mode; test the outcome with self-verification and evals; not a ticket taker, know the product and users; still own it, especially at one-way doors." />
+
+The rest of this post is where each of those clicked.
 
 ## The archive was the course in miniature
 
-Early on, I had agents keep a private archive of the course. I sent the lessons and readings to my Kindle as EPUBs, so I could read the course away from a screen.
+I put the ideas to work early: I had agents keep a private archive of the course. I sent the lessons and readings to my Kindle as EPUBs, so I could read the course away from a screen.
 
 It runs unattended, plain scripts do the work, every step can recover, and it has hard limits on what it touches. That's most of the course.
 
 ## What a model is, and what it isn't
 
-A model predicts the next token, and "once a token is chosen, there's no way to remove it" (S01E01). Everything useful comes from what we wrap around it:
+I liked going back to basics. A model predicts the next token, and "once a token is chosen, there's no way to remove it" (S01E01). Everything useful comes from what we wrap around it:
 
 <HarnessStack alt="Interactive: a model in the centre, wrapped by a harness (loop, context, permissions), then tools and environment (files, shell, browser, APIs), then signals (tests, checks, evals, a person). Each layer adds what the agent can do." />
 
 When an agent does something dumb, the better question isn't "how do I word the prompt?" It's "which layer is missing something?"
 
-## My failures were rarely the model
+## Setup is the job
 
-In S01E03 the course rejected my claim more than a dozen times. The fix was the ticket the course hands out at the start, which I'd never asked for.
+The biggest shift for me: most agent problems are setup problems. Agents need a way to gather context, room to act on their own, and signals that tell them the work is good. My own failures were rarely the model. In S01E03 the course rejected my claim more than a dozen times. The fix was the ticket the course hands out at the start, which I'd never asked for.
 
 <Window title="s01e03-what-it-shows/log.md (trimmed)">
 
@@ -55,6 +62,8 @@ Step 17 is the lesson. You build an agent's setup out of failures, one rule at a
 
 ## Judgment versus plain code
 
+Knowing when *not* to use a model was one of the most useful things I learned. Some steps need judgment. Most are better as a tool or a deterministic call.
+
 S04E04 had me build a night desk: a service that handles booking events overnight while nobody is typing. Sorted by who makes each call, the model's lane is the short one:
 
 <Lanes alt="Three columns. Code decides: acknowledge each delivery on arrival, identify events by ID plus content hash, keep the first result for a repeat delivery, post a conflict for changed content, keep each booking in order, refuse changes from guest messages, fall back to plain code after 75 seconds. The model decides: read each event and turn it into a result, follow its park and conflict rules, park what it can't settle. I decide: parked payouts, and whether to stop other jobs on the shared board." />
@@ -63,17 +72,19 @@ For approvals, "code, not the model, is responsible for letting the action throu
 
 ## Six nights to get twelve deliveries right
 
+Testing changed for me too. An agent should check its own work, and then the outcome needs a check of its own.
+
 <NightDesk alt="Interactive: six nights of the S04E04 night desk, twelve deliveries each. Night 1, event 5 never arrives and a city-tax rule fails the payout. Night 2, event 5 is missing again. Night 3, an unowned job is stopped and event 5 arrives. Night 4, event 12 goes missing. Night 5, all twelve arrive but repeats 3 and 7 post applied twice. Night 6, repeats keep their first result and all 20 payouts are accepted." />
 
-On night five every log line looked fine, and the outcome was still wrong. That's why I want evals: "repeatable tests that run a model or agent against a set of defined cases and score the outputs" (S02E05).
+On night five every log line looked fine, and the outcome was still wrong. That's why evals stuck with me most: "repeatable tests that run a model or agent against a set of defined cases and score the outputs" (S02E05). Using an agent harness to evaluate an agent system is the thing I most want to build.
 
 ## The job moves up a level
 
-S03E01 says "our role isn't about writing code anymore." At a lot of implementation work, a coding agent like Opus 5.5 is already better than I am. My job is to aim it at the right problems, because "agents will happily build the wrong things fast" (S03E04).
+S03E01 says "our role isn't about writing code anymore." I'm not a ticket taker anymore. The easy work is low-hanging fruit for an agent, and at a lot of implementation a coding agent like Opus 5.5 is already better than I am. Where I add value is understanding the product and its users well enough to aim that at the right problems, because "agents will happily build the wrong things fast" (S03E04).
 
 <Callout title="What doesn't change">
 
-We still own the outcome. The harder a change is to undo (new primitives, data, money), the more checking it needs.
+We still own the outcome: responsibility, accountability, and caring about the intent behind the work. A two-way door is easy to undo. A one-way door (new primitives, data, money) needs much more care.
 
 </Callout>
 
@@ -81,3 +92,4 @@ We still own the outcome. The harder a change is to undo (new primitives, data, 
 
 - **At work:** systems that help our users, speed up the team, and surface problems earlier. These are plans, not results yet.
 - **First step:** one practical system with the context, tools and evals it needs, and plain code wherever judgment isn't needed.
+- **Evals:** a harness that runs that system against real cases and scores the outcomes.
