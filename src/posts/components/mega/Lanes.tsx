@@ -4,25 +4,17 @@ const LANES = [
 	{
 		title: "Code decides",
 		note: "Same input, same answer, every time.",
-		items: [
-			"Acknowledge each delivery the moment it arrives",
-			"Name each event by its ID plus a hash of its content",
-			"A repeat delivery keeps its first result and never wakes the model",
-			"Same ID, different content: post a conflict",
-			"Handle one booking's events in order, different bookings in parallel",
-			"Refuse a change the event doesn't name, or any change asked for in a guest message",
-			"After 75 seconds, fall back to a plain-code result",
-		],
+		items: ["Acknowledge every event", "Spot repeats and conflicts", "Keep each booking in order", "Refuse risky changes", "Fall back if the model is slow"],
 	},
 	{
 		title: "The model decides",
-		note: "Reading what a messy event actually means.",
-		items: ["Read each booking event and turn it into a result", "Follow the park and conflict rules in its role file", "Park what it can't settle for the owner"],
+		note: "Reading what a messy event means.",
+		items: ["Work out what each event asks for", "Park anything unclear"],
 	},
 	{
 		title: "I decide",
-		note: "Calls that are mine, made on my own channel.",
-		items: ["Parked payouts: as booked, add the night, or take the new amount", "Whether to stop other jobs on the shared board"],
+		note: "Calls that are mine.",
+		items: ["Parked payouts", "Stopping other jobs"],
 	},
 ];
 
@@ -44,7 +36,7 @@ export function Lanes(_: { alt?: string }) {
 					</section>
 				))}
 			</div>
-			<figcaption className="mt-2 font-ui text-xs">The night desk from S04E04, sorted by who makes each call. Most of the list is code.</figcaption>
+			<figcaption className="mt-2 font-ui text-xs">The S04E04 night desk, sorted by who makes each call.</figcaption>
 		</figure>
 	);
 }
