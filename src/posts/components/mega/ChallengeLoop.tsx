@@ -1,3 +1,5 @@
+import { useReveal } from "./useReveal";
+
 /** How a MEGA challenge runs: the course sets the task, I set up the agent, the agent works, the course checks. */
 
 const STEPS = [
@@ -8,11 +10,12 @@ const STEPS = [
 ];
 
 export function ChallengeLoop(_: { alt?: string }) {
+	const ref = useReveal<HTMLElement>();
 	return (
-		<figure className="cl not-prose my-8">
+		<figure ref={ref} className="cl not-prose my-8">
 			<div className="cl-row" role="list">
 				{STEPS.map((s, i) => (
-					<div key={i} className="cl-item" role="listitem">
+					<div key={i} className="cl-item" role="listitem" style={{ "--i": i } as React.CSSProperties}>
 						{i > 0 && (
 							<span className="cl-arrow" aria-hidden>
 								<span className="cl-arrow-down">↓</span>

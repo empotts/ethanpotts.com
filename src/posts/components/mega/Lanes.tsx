@@ -1,3 +1,5 @@
+import { useReveal } from "./useReveal";
+
 /** Who decides what in the S04E04 night desk: plain code, the model, or me. From the challenge log. */
 
 const LANES = [
@@ -19,18 +21,21 @@ const LANES = [
 ];
 
 export function Lanes(_: { alt?: string }) {
+	const ref = useReveal<HTMLElement>();
 	return (
-		<figure className="lanes not-prose my-8">
+		<figure ref={ref} className="lanes not-prose my-8">
 			<div className="lanes-grid">
 				{LANES.map((l, i) => (
-					<section key={l.title} className="win lanes-col" data-lane={i} aria-label={l.title}>
+					<section key={l.title} className="win lanes-col" data-lane={i} aria-label={l.title} style={{ "--i": i } as React.CSSProperties}>
 						<header className="titlebar flex h-7 items-center border-b-2 border-black px-1.5">
 							<span className="mx-auto bg-white px-2 font-ui text-sm leading-none">{l.title}</span>
 						</header>
 						<p className="lanes-note">{l.note}</p>
 						<ul>
-							{l.items.map((t) => (
-								<li key={t}>{t}</li>
+							{l.items.map((t, j) => (
+								<li key={t} style={{ "--j": j } as React.CSSProperties}>
+									{t}
+								</li>
 							))}
 						</ul>
 					</section>

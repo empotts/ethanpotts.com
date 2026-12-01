@@ -3,6 +3,8 @@
  * each. What broke, and what changed before the next night. From the challenge log.
  */
 
+import { useReveal } from "./useReveal";
+
 const NIGHTS = [
 	{ broke: "Update 5 never arrived, and payouts failed because of a new tax rule.", fix: "Read the new rule from the owner page." },
 	{ broke: "Update 5 went missing again.", fix: "Stopped another job that was reading the same updates." },
@@ -13,13 +15,14 @@ const NIGHTS = [
 ];
 
 export function NightDesk(_: { alt?: string }) {
+	const ref = useReveal<HTMLElement>();
 	return (
-		<figure className="nd not-prose my-8">
+		<figure ref={ref} className="nd not-prose my-8">
 			<ol className="nd-list !list-none !p-0">
 				{NIGHTS.map((n, i) => {
 					const pass = !n.broke;
 					return (
-						<li key={i} className="nd-row" data-pass={pass ? "" : undefined}>
+						<li key={i} className="nd-row" data-pass={pass ? "" : undefined} style={{ "--i": i } as React.CSSProperties}>
 							<span className="nd-badge" aria-label={pass ? "passed" : "failed"}>
 								{pass ? "✓" : "×"}
 							</span>
