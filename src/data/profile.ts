@@ -131,6 +131,12 @@ export const education = {
 
 export const awards = [
 	{
+		name: "MEGA Developer",
+		from: "MEGA.dev",
+		year: "2026",
+		note: "Certificate for a 4-week cohort on agentic systems and product engineering: all 20 challenges solved, all 12 skill cards collected.",
+	},
+	{
 		name: "J. Lee Burke Student Achievement Award",
 		from: "Kappa Kappa Psi",
 		year: "2024",
