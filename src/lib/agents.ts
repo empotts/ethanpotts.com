@@ -26,6 +26,7 @@ function home() {
 		profile.shortBio.join("\n\n"),
 		"",
 		...currently.map((c) => `- ${c.label}: ${c.value}`),
+		...(posts[0] ? [`- Latest post: [${posts[0].data.title}](${abs(`/blog/${posts[0].slug}`)})`] : []),
 		"",
 		"## Pages",
 		"",

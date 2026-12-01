@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useDesktopData } from "@/components/desktop/data";
 import { useState } from "react";
 import { Logo } from "@/components/Logo";
 import { Window } from "@/components/Window";
@@ -7,6 +8,8 @@ import { defineApp } from "../define";
 import { appVersion } from "../version";
 
 function About() {
+	// Newest first, drafts already filtered out on the live site.
+	const latest = useDesktopData().posts[0];
 	return (
 		<Window>
 			<div className="p-6">
@@ -26,6 +29,14 @@ function About() {
 							<span>{c.value}</span>
 						</div>
 					))}
+					{latest && (
+						<div className="flex gap-3">
+							<span className="w-32 shrink-0">Latest post</span>
+							<Link to="/blog/$slug" params={{ slug: latest.slug }} className="underline underline-offset-2">
+								{latest.data.title}
+							</Link>
+						</div>
+					)}
 				</div>
 				<CurlCallout />
 				<div className="mt-5 flex flex-wrap gap-3">

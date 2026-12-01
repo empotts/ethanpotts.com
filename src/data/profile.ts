@@ -25,7 +25,7 @@ export const profile = {
 	tagline: "Software engineer at SPS Commerce. I build tools that help suppliers get paid.",
 	shortBio: [
 		"I work on revenue recovery at SPS Commerce: retailer data in, disputes out, money back to suppliers.",
-		"Before software I studied biomedical engineering. On weekends I photograph marching bands and build small apps.",
+		"Before software I studied biomedical engineering. On weekends I photograph marching bands and build my own apps and games. I recently earned the MEGA Developer certificate for building with AI agents.",
 	],
 } as const;
 
