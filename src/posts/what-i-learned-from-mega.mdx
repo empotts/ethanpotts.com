@@ -34,9 +34,11 @@ I didn't solve them by hand. My job was to put the agent in a place where it cou
 
 Two come up below. In **S01E03**, the agent sorted 412 support reports into GitHub issues and wrote a knowledge-base page. In **S04E04**, it ran a "night desk" for the host: a job left running on its own to handle booking updates, followed by 20 payouts.
 
-Six ideas stuck with me.
+## What I took away
 
-## 1. How models actually work
+These are the six ideas I keep coming back to.
+
+### 1. How models actually work
 
 I liked going back to basics: what a model can do on its own. A model writes one token at a time, and "once a token is chosen, there's no way to remove it" (S01E01). It can't check a fact or open a file.
 
@@ -46,7 +48,7 @@ The harness is the software around the model that lets it use tools. Click throu
 
 That changed how I think about a bad result. I start by asking which layer might be missing something.
 
-## 2. Setup is the job
+### 2. Setup is the job
 
 The course kept coming back to setup, and I think it's right. Remove the barriers so an agent can gather the context it needs, do the work on its own, and get clear signals about how well it did.
 
@@ -54,7 +56,7 @@ S01E03 showed me why. The course rejected the work more than a dozen times becau
 
 I used the same approach to keep up with the course. Agents kept a private archive of every lesson, running unattended each morning with checks at each step, and I sent the lessons and readings to my Kindle as EPUBs to read away from my computer.
 
-## 3. Judgment versus plain code
+### 3. Judgment versus plain code
 
 The question I think about most now is how to balance determinism and non-determinism: where a model should make a judgment, and where code should follow a fixed rule. Here's how the S04E04 night desk split its decisions:
 
@@ -64,7 +66,7 @@ I kept the model's list short. When an action needs approval, "code, not the mod
 
 **Code mode** is my favorite idea from the whole course. Instead of loading dozens of tool definitions into the model's context, you give it two tools, find and execute, and let it write a small script against what's available. That leaves more room in the model's context. You can also save a good script and run it again without the model.
 
-## 4. Test the outcome, not the activity
+### 4. Test the outcome, not the activity
 
 I want agents to check their own work, and I also want a test that tells me whether the result is right. The night desk took six tries to get right:
 
@@ -72,13 +74,13 @@ I want agents to check their own work, and I also want a test that tells me whet
 
 On night five every log line looked fine, and the result was still wrong. That's why evals stuck with me: "repeatable tests that run a model or agent against a set of defined cases and score the outputs" (S02E05). I liked seeing how a harness can run those cases and score the results. That's what I most want to build.
 
-## 5. Not a ticket taker
+### 5. Not a ticket taker
 
 The product lessons stood out because the layer of abstraction is different now. S03E01 says "our role isn't about writing code anymore," and I agree. The easy work is low-hanging fruit for an agent, and honestly a coding agent like Opus 5.5 is better than I am at a lot of it.
 
 So I'm not a ticket taker anymore. I direct the agents doing the work, and my job is to understand the product and its users well enough to decide what the agents should work on. Otherwise "agents will happily build the wrong things fast" (S03E04).
 
-## 6. Still own it
+### 6. Still own it
 
 <Callout title="What doesn't change">
 
