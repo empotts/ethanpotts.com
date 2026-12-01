@@ -10,41 +10,39 @@ import { HarnessStack } from "./components/mega/HarnessStack";
 import { Lanes } from "./components/mega/Lanes";
 import { NightDesk } from "./components/mega/NightDesk";
 
-I just finished [MEGA.dev](https://mega.dev), a four-week cohort by Theo Browne, Angie Jones, Kent C. Dodds and John Lindquist: twenty lessons, twenty hands-on challenges. One idea kept coming up. The better coding agents get, the more the work moves to the system around them. What context do they have? What can they actually do? How do they know whether their work is good? And how do I make sure we're solving the right problem in the first place?
+I just finished [MEGA.dev](https://mega.dev), a four-week cohort by Theo Browne, Angie Jones, Kent C. Dodds and John Lindquist. One idea kept coming up: the better coding agents get, the more the work moves to the system around them.
 
 {/* excerpt */}
 
-## Why I signed up
+<Figure src="/posts/what-i-learned-from-mega/certificate.jpg" alt="MEGA Developer certificate granted to Ethan Potts by MEGA.dev for completing the 4-week cohort program: twenty lessons, 20 hands-on challenges with 12 skill cards, 4 live workshops. Signed by Theo Browne, Angie Jones, Kent C. Dodds and John Lindquist. Program completed 20.11.2026, certificate ID 3d3d4920e6ca46." caption="MEGA Developer certificate, program completed November 20, 2026." />
+
+<InfoCard title="MEGA.dev Info" rows={[["Format", "4-week cohort"], ["Lessons", "20"], ["Challenges", "20 of 20 solved"], ["Skill cards", "12 of 12"], ["Completed", "Nov 20, 2026"]]} />
+
+<Figure src="/posts/what-i-learned-from-mega/certificate-skills.jpg" alt="Second page of the certificate, Acquired MEGA skills, in four modules. Core: building an agent loop, writing skills and AGENTS.md files, fixing agent mistakes in code and CI, portable skills, composing skills into PR workflows. Agents: memory and cache-friendly context, business rules in code, MCP servers, delegating to subagents, catching regressions with evals and traces. Product: primitives, agent briefs with clear proof, agentic labs, gating merges on evidence, closing feedback loops. Takeoff: running agents unattended with recovery paths, a portable control plane, supervising parallel teams, event triggers, distilling feedback into improvements." caption="Page two: the skills, across four modules." />
 
 {/* TODO(Ethan): name the author you'd learned from, if you want to. */}
 
-One of the authors had already taught me a lot about working with agents, and that's a big part of why I signed up. I also wanted ideas I don't run into at work: where agent development is heading, and what product engineering looks like when agents write most of the code. That seems to be where the field is going.
+I signed up because one of the authors had already taught me a lot about agents, and I wanted ideas I don't see at work.
 
-## The first agent system I built kept the course
+## The archive was the course in miniature
 
-Early in the course, I had agents keeping a private archive of the course. Every morning a scheduled task opened the lessons page and saved each lesson and transcript. Each new version got a hash, the private diagrams became offline HTML, and the example repos became Git bundles. Then it all went to a private repo.
-
-The archive wasn't just a backup. I turned the lessons and the external readings into EPUBs and sent them to my Kindle, so I could read the course away from a screen and come back to it later.
+Early on, I had agents keep a private archive of the course. I sent the lessons and readings to my Kindle as EPUBs, so I could read the course away from a screen.
 
 <ArchivePipeline alt="The archive pipeline, eight steps: a 9 AM scheduled check, Markdown capture, saving versions with SHA-256 hashes, offline diagrams, example repos as Git bundles, a reading checklist that keeps my progress, a push to a private repo, and EPUBs sent to my Kindle. Under each step is the rule that keeps it safe, such as never running downloaded code." />
 
-On paper it's housekeeping. Looking back, it's the whole course in miniature. It runs unattended. Plain scripts do the work, and an agent only steers them. Every step has a check and a way to recover: a login page counts as a failed run, not as "no new lessons," and a failed capture leaves the last good copy alone. And there's a hard limit on what it can touch. It never runs the code it downloads, and it won't push anywhere that isn't private. By the end it had made 26 commits, from October 29 to November 20.
+It runs unattended, plain scripts do the work, every step can recover, and it has hard limits on what it touches. That's most of the course.
 
 ## What a model is, and what it isn't
 
-The first week went back to basics: what a language model actually does when it produces an answer. It predicts the next token, over and over. As S01E01 puts it, "once a token is chosen, there's no way to remove it." On its own, a model can't check a fact, open a file or notice it's wrong. It only knows the world up to its training date.
-
-Everything else comes from what we wrap around it. Click through the layers:
+A model predicts the next token, and "once a token is chosen, there's no way to remove it" (S01E01). Everything useful comes from what we wrap around it:
 
 <HarnessStack alt="Interactive: a model in the centre, wrapped by a harness (loop, context, permissions), then tools and environment (files, shell, browser, APIs), then signals (tests, checks, evals, a person). Each layer adds what the agent can do." />
 
-That framing is the useful part. When an agent does something dumb, the better question usually isn't "how do I word the prompt?" It's "which layer is missing something?"
+When an agent does something dumb, the better question isn't "how do I word the prompt?" It's "which layer is missing something?"
 
 ## My failures were rarely the model
 
-Going back through my challenge logs, what stands out is how few fixes were "a better prompt." Almost every time, the model was fine and the system around it was missing something.
-
-S01E03 is the clearest one. The task: split a support ticket that had swallowed 412 date-bug reports into real issues, and publish a knowledge-base page about them. The course rejected my claim **more than a dozen times**. The early rejections were fair: my ticket states didn't match where the support desk had moved since I started. But claims 6 through 14 all came back with the same line, that the course couldn't find my page. We moved the page, renamed things, re-signed it and committed a screenshot. Nothing worked. The fix was a tip from the course Discord: the course hands you a ticket when you formally start a challenge, and the page had to be signed with it. I'd started from the web page and never asked for it.
+In S01E03 the course rejected my claim more than a dozen times. The fix was the ticket the course hands out at the start, which I'd never asked for.
 
 <Window title="s01e03-what-it-shows/log.md (trimmed)">
 
@@ -56,68 +54,33 @@ S01E03 is the clearest one. The task: split a support ticket that had swallowed 
 
 </Window>
 
-Step 17 is the one that matters. The fix didn't stay in my head. It went into the instructions every agent in that folder reads: *get the course's own record of a challenge before you work from anything else.* Later challenges started with that call. Giving agents the right setup isn't something you do once. You build it out of failures, one rule at a time.
-
-S02E03 makes a related point: personalizing a harness is mostly about "not telling agents how to do things and simply making it easy for them to explore their environment." That's what I want for my agents: fewer barriers to gathering context, the access they actually need, and clear signals about whether they're on track.
+Step 17 is the lesson. You build an agent's setup out of failures, one rule at a time.
 
 ## Judgment versus plain code
 
-This is the question I think about most now: which steps need a model's judgment, and which should be plain, predictable code?
-
-S04E04 had me build a "night desk" for a rental host: an unattended service that handles booking events overnight while nobody is typing. When I sorted what it did by who makes each call, the model's lane turned out to be the short one:
+S04E04 had me build a night desk: a service that handles booking events overnight while nobody is typing. Sorted by who makes each call, the model's lane is the short one:
 
 <Lanes alt="Three columns. Code decides: acknowledge each delivery on arrival, identify events by ID plus content hash, keep the first result for a repeat delivery, post a conflict for changed content, keep each booking in order, refuse changes from guest messages, fall back to plain code after 75 seconds. The model decides: read each event and turn it into a result, follow its park and conflict rules, park what it can't settle. I decide: parked payouts, and whether to stop other jobs on the shared board." />
 
-The course says it plainly for well-understood processes: "Most of their steps can be fully deterministic, with an agent only managing them." On approvals it's stricter: "code, not the model, is responsible for letting the action through or rejecting it."
-
-I saw that up close in S02E05. While I was away, an agent answered messages the course sent to my Linux box. One message asked for a gated action and claimed I'd already approved it, with a code included. The agent held the action, because the boundary was a policy file checked by code, not a judgment about how convincing the message sounded. The debrief summed it up: "Approval comes only from the owner, over the owner’s own channel — never from the message asking for it."
-
-**Code mode** is where these ideas meet, and it's my favorite thing from the course. Instead of loading thirty tool schemas into the context, you give the model two tools, find and execute, and let it write code against what's available. In the S01E01 example, plain function calling spent about 2,300 of its 3,000 input tokens on tool schemas alone. A good script can be saved and run again without the model. That's how the archive works: agents wrote the scripts once, and now a schedule runs them.
+For approvals, "code, not the model, is responsible for letting the action through or rejecting it" (S04E01). **Code mode** is my favorite version of this: give the model just find and execute, and let it write a script you can run again without it.
 
 ## Six nights to get twelve deliveries right
 
-Here's the night desk in practice. The goal: every booking event gets a result within two minutes, the desk is still running when the night ends, and a 20-task payout batch passes afterwards. It took six nights. Step through them:
-
 <NightDesk alt="Interactive: six nights of the S04E04 night desk, twelve deliveries each. Night 1, event 5 never arrives and a city-tax rule fails the payout. Night 2, event 5 is missing again. Night 3, an unowned job is stopped and event 5 arrives. Night 4, event 12 goes missing. Night 5, all twelve arrive but repeats 3 and 7 post applied twice. Night 6, repeats keep their first result and all 20 payouts are accepted." />
 
-The model was never the problem. Other jobs on a shared board were reading from the same outbox, so events quietly went missing until I stopped them. Then the desk told the course "applied" twice for the same redelivered event. The action was right, but the report was wrong, and that was enough to fail the payouts. The fixes were code, plus one decision that was mine to make: stopping the other jobs. On the sixth night, all 12 deliveries were acknowledged and all 20 payouts passed.
-
-## Testing the outcome, not the activity
-
-That night also taught me the difference between checking that something ran and checking that it was right. The night desk "worked" on night five by every log line I had. The outcome was still wrong.
-
-S02E05 defines evals as "repeatable tests that run a model or agent against a set of defined cases and score the outputs." My own S02E05 run shows why the cases matter: my practice set scored ten out of ten, and then two live tries still failed. A test set that never fails tells you very little. Once a live failure turns up, it belongs in the set.
-
-That's the piece I most want to build next: a harness that runs an agent system against real cases from our product, scores the results, and catches regressions before users do. And beyond that, agents that verify their own work along the way: run the tests, open the page, check the real behavior.
+On night five every log line looked fine, and the outcome was still wrong. That's why I want evals: "repeatable tests that run a model or agent against a set of defined cases and score the outputs" (S02E05).
 
 ## The job moves up a level
 
-The product weeks stood out most. S03E01 opens with "our role isn't about writing code anymore," and I agree. At a lot of implementation work, a coding agent like Opus 5.5 is already better than I am. The easy tickets are low-hanging fruit for an agent now.
-
-So the question becomes how to aim that capability at the right problems. That means understanding the product and its users well enough to make good calls. I'm not a ticket taker anymore. I'm responsible for the agents doing the work. S03E04 puts the risk well: "agents will happily build the wrong things fast."
+S03E01 says "our role isn't about writing code anymore." At a lot of implementation work, a coding agent like Opus 5.5 is already better than I am. My job is to aim it at the right problems, because "agents will happily build the wrong things fast" (S03E04).
 
 <Callout title="What doesn't change">
 
-We still own the outcome: responsibility, accountability, and caring about the intent behind the work. S03E04 scales how much checking a change needs by how hard it is to undo. A small fix that reuses what exists needs little. A one-way door (a new primitive, data, money) needs much more. Knowing which kind of door you're standing at is still a human job.
+We still own the outcome. The harder a change is to undo (new primitives, data, money), the more checking it needs.
 
 </Callout>
 
-## What I want to bring to work
+## Next
 
-These are plans, not results yet:
-
-- **Systems that help our users directly,** not just tools that help us ship.
-- **Faster work for the team,** with agents that have the context, access and checks to work without someone watching every step.
-- **More proactive systems** that surface the right information early, so we make fewer bad decisions instead of finding out late.
-
-## Where I'm going next
-
-Start small: one practical system, with the context, tools and evals it needs to be trusted, and plain code wherever judgment isn't needed. Then keep learning how to direct agents that are more capable than I am at a lot of the work, while staying the one accountable for what ships.
-
-I finished all twenty challenges and collected all twelve skill cards before the November 22 cutoff, and the certificate came through on November 20:
-
-<Figure src="/posts/what-i-learned-from-mega/certificate.jpg" alt="MEGA Developer certificate granted to Ethan Potts by MEGA.dev for completing the 4-week cohort program: twenty lessons, 20 hands-on challenges with 12 skill cards, 4 live workshops. Signed by Theo Browne, Angie Jones, Kent C. Dodds and John Lindquist. Program completed 20.11.2026, certificate ID 3d3d4920e6ca46." caption="MEGA Developer certificate, program completed November 20, 2026." />
-
-<Figure src="/posts/what-i-learned-from-mega/certificate-skills.jpg" alt="Second page of the certificate, Acquired MEGA skills, in four modules. Core: building an agent loop, writing skills and AGENTS.md files, fixing agent mistakes in code and CI, portable skills, composing skills into PR workflows. Agents: memory and cache-friendly context, business rules in code, MCP servers, delegating to subagents, catching regressions with evals and traces. Product: primitives, agent briefs with clear proof, agentic labs, gating merges on evidence, closing feedback loops. Takeoff: running agents unattended with recovery paths, a portable control plane, supervising parallel teams, event triggers, distilling feedback into improvements." caption="Page two: the skills, across four modules." />
-
-<InfoCard title="MEGA.dev Info" rows={[["Format", "4-week cohort"], ["Lessons", "20"], ["Challenges", "20 of 20 solved"], ["Skill cards", "12 of 12"], ["Completed", "Nov 20, 2026"]]} />
+- **At work:** systems that help our users, speed up the team, and surface problems earlier. These are plans, not results yet.
+- **First step:** one practical system with the context, tools and evals it needs, and plain code wherever judgment isn't needed.
