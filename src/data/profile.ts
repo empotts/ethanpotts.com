@@ -237,6 +237,17 @@ export const projects: Project[] = [
 		featured: true,
 	},
 	{
+		slug: "mobile-slop",
+		name: "Mobile Slop",
+		kind: "game",
+		year: "2026",
+		oneLiner: "The games from the ads, minus the download.",
+		description: "Touch-friendly browser games based on mobile game ads, with original names and art. Play Bead Loop, a conveyor color sort, or Merge Pals, a merge-and-defend lane game.",
+		stack: ["JavaScript", "HTML Canvas", "Cloudflare Workers", "Alchemy"],
+		href: "https://mobile-slop.ethanmpotts.workers.dev",
+		color: "#ff9f1c",
+	},
+	{
 		slug: "swatchboard",
 		name: "Swatchboard",
 		kind: "app",
