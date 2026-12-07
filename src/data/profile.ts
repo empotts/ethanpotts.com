@@ -259,6 +259,18 @@ export const projects: Project[] = [
 		color: "#d64a72",
 	},
 	{
+		slug: "inspo-board",
+		name: "Inspo Board",
+		kind: "app",
+		year: "2026",
+		oneLiner: "Shared mood boards for video, photo and graphic references that agents can add to.",
+		description: "A mosaic of saved links for shoots and edits, sorted into long-form, short-form, photo, graphic, post and trend. Share boards with friends, search everything, or hand an agent a link: it saves it with a thumbnail through the REST API, remote MCP server or a one-line skill.",
+		stack: ["TypeScript", "Cloudflare Workers", "D1", "R2", "MCP", "Alchemy"],
+		href: "https://board.pottsshotts.com",
+		repo: "https://github.com/empotts/inspo-board",
+		color: "#e8b04a",
+	},
+	{
 		slug: "cullmonster",
 		name: "CullMonster",
 		kind: "app",
