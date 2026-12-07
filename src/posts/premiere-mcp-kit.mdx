@@ -5,6 +5,10 @@ date: 2026-12-06
 tags: [AI agents, MCP, Video editing]
 ---
 
+import { GapMap } from "./components/premiere/GapMap";
+import { MaskRounds } from "./components/premiere/MaskRounds";
+import { RelayPath } from "./components/premiere/RelayPath";
+
 At Adobe MAX on November 10, Adobe [showed off agentic workflows](https://news.adobe.com/news/2026/11/adobe-transforms-creative-cloud-tools) across Creative Cloud. That included local MCP integrations that let you point your own agent, not just Adobe's, at Premiere, Photoshop, Illustrator and After Effects. The catch: those integrations don't reach a private beta until early 2027.
 
 I didn't want to wait, and I already knew the pieces were there. Premiere Pro (Beta) has its own AI Assistant, and the Assistant runs on a built-in MCP server: 68 tools for timelines, trims, transcripts, effects, color, masks and export. But the Assistant runs on limited generative credits, and only the Assistant is allowed to talk to that server. So I built [premiere-mcp-kit](https://github.com/empotts/premiere-mcp-kit) to let my own coding agent drive it now: a bridge, an agent skill, and a reference for every tool.
@@ -31,6 +35,8 @@ The token can be reached from inside Premiere, so the bridge runs half of itself
 2. **`PremiereMCPRelay.test.ts`** runs in the Test Host. It reads the token in memory at runtime, forwards each queued request to the Assistant's MCP endpoint, and writes the response back.
 
 The token never leaves the Premiere process. Nothing secret goes on disk, and the repo holds no keys.
+
+<RelayPath alt="One MCP call through the bridge: the agent calls premiere_mcp.py over stdio; it writes the request into a queue folder; the relay in Premiere's Test Host reads the token in memory and forwards the request to Premiere's MCP server; the reply comes back the same way. If the relay restarts, the bridge sends initialize again on its own. If a call times out, the agent re-reads the project before retrying, since the edit may still finish." />
 
 A few design choices make it reliable:
 
@@ -83,6 +89,8 @@ Some gaps don't need Premiere at all, so helper scripts cover them:
 
 For what's still out of reach, the limitations reference tells the agent when to suggest computer use. It does everything the MCP can first and asks before taking control. It prefers menus and typed values to dragging. Afterward it re-reads the timeline, because clip IDs change.
 
+<GapMap alt="What covers each editing job. Built-in MCP: trims, transcripts, effects and transitions, color, object masks, export. Kit tools: save, move the playhead, clip markers. Helper scripts: undo through keystrokes, captions, cutting fillers and pauses. Speed changes, nesting, keyframes, ellipse and pen masks, MOGRTs and Essential Sound need kit_runUxpScript if kit_probeApi finds the API, and computer use otherwise." />
+
 ## In practice: iterating on a multi-mask edit
 
 The real test was a shot built from many masked layers: copies of people stacked across one frame, each with its own mask. A shot like that is never right the first time. Every export shows a new edge, sliver or overlap to fix, and fixing one layer can break another.
@@ -97,6 +105,8 @@ I gave the agent the project, the sequence, and one rule: confirm every error fr
 - **No double edits.** When a mask-tracking call timed out, it re-read the project instead of retrying, since the call might still be running.
 
 Every round worked the same way. I'd send a screenshot of what still looked wrong. The agent would find it, fix it, save, re-export and check only the frames that changed. When it couldn't find something I described, it asked me to point at it instead of guessing.
+
+<MaskRounds alt="One round of fixing the shot: I send a screenshot; the agent locates the leaking layer, isolates the masked layers on a proxy, fixes one layer with a subtract mask and measures it, carries the fix to the other layers, saves and re-exports, and checks only the frames that changed. If a tracking call times out, it re-reads the project instead of retrying." />
 
 The loop is what made it work. Masking is iterative, and the agent was at its best making small, measured fixes on one layer at a time and proving each one before moving on.
 
