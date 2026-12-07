@@ -293,6 +293,18 @@ export const projects: Project[] = [
 		color: "#4a4a4a",
 	},
 	{
+		slug: "premiere-mcp-kit",
+		name: "Premiere MCP Kit",
+		kind: "tool",
+		year: "2026",
+		oneLiner: "Let my own agent drive Premiere Pro Beta's built-in MCP server.",
+		description: "A bridge that relays MCP calls through Premiere Beta's Test Host, a skill that replaces Adobe's encrypted ones, extra tools for saving, playhead and clip markers, and a reference for all 68 tools.",
+		stack: ["MCP", "TypeScript", "Python", "UXP"],
+		href: "/blog/premiere-mcp-kit",
+		repo: "https://github.com/empotts/premiere-mcp-kit",
+		color: "#9a6bff",
+	},
+	{
 		slug: "om-mcp",
 		name: "OpenMarch MCP",
 		kind: "tool",

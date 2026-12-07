@@ -1,0 +1,112 @@
+---
+title: Teaching an Agent to Edit in Premiere Pro
+description: Premiere Pro Beta has a built-in MCP server that only its own Assistant can use. I built a bridge, a skill and a full tool reference so my own agent could drive it.
+date: 2026-12-06
+tags: [AI agents, MCP, Video editing]
+---
+
+At Adobe MAX on November 10, Adobe [showed off agentic workflows](https://news.adobe.com/news/2026/11/adobe-transforms-creative-cloud-tools) across Creative Cloud. That included local MCP integrations that let you point your own agent, not just Adobe's, at Premiere, Photoshop, Illustrator and After Effects. The catch: those integrations don't reach a private beta until early 2027.
+
+I didn't want to wait, and I already knew the pieces were there. Premiere Pro (Beta) has its own AI Assistant, and the Assistant runs on a built-in MCP server: 68 tools for timelines, trims, transcripts, effects, color, masks and export. But the Assistant runs on limited generative credits, and only the Assistant is allowed to talk to that server. So I built [premiere-mcp-kit](https://github.com/empotts/premiere-mcp-kit) to let my own coding agent drive it now: a bridge, an agent skill, and a reference for every tool.
+
+This post covers what I found inside the server, how the bridge gets around the lockout, and what happened on a real multi-mask edit.
+
+{/* excerpt */}
+
+## What's actually in there
+
+The server speaks standard MCP over local HTTP. Three things keep other clients out:
+
+- **Transport and auth.** It's an authenticated HTTP endpoint on localhost, and the bearer token lives in Premiere's preferences. Most MCP clients expect to launch a stdio process. They can't find a key and attach to an HTTP server that's already running.
+- **Encrypted skills.** The server advertises 9 skills, including `color-grading`, `masking` and `assemble-timeline`. Every skill body comes back as an opaque `AGENC1.…` token that only Premiere decodes. The playbooks Adobe wrote for its own agent are unreadable to anyone else.
+- **Beta internals.** All of it depends on parts of the Beta that can change with any build.
+
+The tool definitions are readable, though. `tools/list` returns all 68 with input schemas, output fields and safety hints. That's enough to build on, as long as the agent can reach the server and something replaces the encrypted skills.
+
+## The bridge: two halves and a queue
+
+The token can be reached from inside Premiere, so the bridge runs half of itself there. Premiere Beta includes a DVA Test Host that can run TypeScript, and that's where the relay lives:
+
+1. **`premiere_mcp.py`** is a normal stdio MCP server that my client launches. It writes each JSON-RPC request into a private queue folder and waits for the reply file.
+2. **`PremiereMCPRelay.test.ts`** runs in the Test Host. It reads the token in memory at runtime, forwards each queued request to the Assistant's MCP endpoint, and writes the response back.
+
+The token never leaves the Premiere process. Nothing secret goes on disk, and the repo holds no keys.
+
+A few design choices make it reliable:
+
+- **Standard methods only.** The relay forwards `initialize`, `tools/list`, `tools/call` and the other standard MCP methods, and nothing else.
+- **Heartbeat.** The relay keeps touching a heartbeat file, so liveness is a file timestamp, not a round trip.
+- **Self-healing sessions.** If the relay restarts, the bridge runs `initialize` again and gets a fresh MCP session without the client noticing.
+- **Timeouts aren't failures.** Edits and exports can take minutes, so tool calls get long timeouts. A call that times out may still finish inside Premiere. The agent re-reads state before it retries anything that edits.
+
+## Replacing the encrypted skills
+
+A connection only gets the agent tools with no playbook. The kit's skill replaces Adobe's skills and is written only from what the tool definitions say.
+
+It started as a reference dump. The agent pulled every definition from the live server into one markdown file. Four Haiku subagents then wrote a plain-English summary for each tool, 17 tools apiece. The result is `docs/Premiere-MCP-Reference.md`: a summary, parameter table, output fields and raw definition for every tool.
+
+Next I had the agent write a skill from what worked and what didn't. Some tools are odd enough that one long file wasn't usable, so it became a short `SKILL.md` that routes to topic references:
+
+| Reference | What it covers |
+|---|---|
+| connection | Heartbeat check, timeouts, retries, loading tools that search misses |
+| ids-and-conventions | Four kinds of ID that are easy to mix up, time and track formats, paging, undo |
+| timeline-editing | `trimTrackItems` checks every trim against the original timeline; clip IDs go stale after a razor; multicam switching |
+| transcripts-and-search | Cutting on word-level timecodes, filler words, `universalSearch` query format |
+| limitations | What the MCP can't do, and when to suggest computer use |
+| gap-fillers | The extra `kit_*` tools and helper scripts |
+
+Further references cover effects and transitions, color, masks, graphics, project media, export, and scripting and jobs.
+
+Some rules apply to every call. Start with `getEditingContext`. Read a clip's settings before changing them. Batch edits into one call where the tool allows it, so they become one undo step. Poll long jobs with `getProgress`.
+
+## Filling the gaps
+
+68 tools sounds like a lot, but checking them against real editing work turned up holes. The MCP can't save or undo. It can read the playhead but can't move it. It has no speed changes, nesting, clip markers, keyframes, MOGRTs or Essential Sound. It draws only object masks, not ellipse or pen masks.
+
+The relay already runs inside Premiere's UXP environment, so it can call the `premierepro` scripting API directly as well as pass messages along. The kit uses that to inject its own tools into the server's `tools/list`:
+
+| Tool | What it does |
+|---|---|
+| `kit_probeApi` | Reports which scripting APIs this Beta build exposes. Run it first |
+| `kit_saveProject` | Saves the project |
+| `kit_setPlayhead` | Moves the playhead |
+| `kit_addClipMarkers` | Adds clip markers; the built-in tool only writes sequence markers |
+| `kit_runUxpScript` | Runs arbitrary UXP script as one undo step, for anything else the probe found |
+
+Some gaps don't need Premiere at all, so helper scripts cover them:
+
+- `transcript_to_srt.py` turns transcript word timings into captions, with optional filler removal.
+- `cut_list.py` finds filler words and long pauses and writes one razor-plus-ripple-delete script. It's a dry run unless you pass `--apply`.
+- `relay_status.py` reports whether the relay is up and what to fix if it isn't.
+- `premiere_key.sh` sends save, undo, redo or play keystrokes, for backing out of a bad batch.
+
+For what's still out of reach, the limitations reference tells the agent when to suggest computer use. It does everything the MCP can first and asks before taking control. It prefers menus and typed values to dragging. Afterward it re-reads the timeline, because clip IDs change.
+
+## In practice: iterating on a multi-mask edit
+
+The real test was a shot built from many masked layers: copies of people stacked across one frame, each with its own mask. A shot like that is never right the first time. Every export shows a new edge, sliver or overlap to fix, and fixing one layer can break another.
+
+I gave the agent the project, the sequence, and one rule: confirm every error frame by frame, and don't touch anything that already looks right. Then we went round after round.
+
+- **Seeing the problem.** It pulled frames from the export and read each mask's parameters to find which layer was leaking.
+- **Isolating layers.** It backed up the project, hid the background plate and rendered the masked layers alone. Stray slivers of background were riding along with every copy.
+- **Faster checks.** Rendering one frame per call was too slow, so it exported a layers-only proxy and stepped through it with ffmpeg.
+- **One layer first.** It added a subtract mask to a single copy and measured the result. The stray pixels dropped to almost none and nothing else changed. Only then did it carry the fix to the other layers.
+- **Knowing the limits.** Where the source was hidden behind another person, it could clean the edge but couldn't recover what was never filmed, and it said so.
+- **No double edits.** When a mask-tracking call timed out, it re-read the project instead of retrying, since the call might still be running.
+
+Every round worked the same way. I'd send a screenshot of what still looked wrong. The agent would find it, fix it, save, re-export and check only the frames that changed. When it couldn't find something I described, it asked me to point at it instead of guessing.
+
+The loop is what made it work. Masking is iterative, and the agent was at its best making small, measured fixes on one layer at a time and proving each one before moving on.
+
+## Caveats
+
+- **Beta only.** The kit depends on the DVA Test Host, UXP's MCP hooks and the Assistant endpoint. Any Beta build can change them.
+- **Kit tools are mock-tested.** The `kit_*` tools and the clip-marker call have run only against a fake `premierepro` module. Whether the Test Host exposes the real one depends on the build, which is why `kit_probeApi` exists.
+- **The relay needs babysitting.** It has to be started by hand in the Test Host and restarted when a launch expires.
+- **Timeouts aren't failures.** A timed-out edit may still land, so check state before retrying.
+
+## Try it
+
+Run `./install.sh`, add the `premiere` server to your MCP client, start the relay in Premiere Beta's Test Host, and check that the heartbeat is updating. The code, skill and full tool reference are in [premiere-mcp-kit](https://github.com/empotts/premiere-mcp-kit).
