@@ -368,6 +368,7 @@ export const currently = [
 	{ label: "Building", value: "Evals for agent systems" },
 	{ label: "Learning", value: "AI engineering" },
 	{ label: "Photographing", value: "Razorback game days" },
+	{ label: "Reading", value: "Project Hail Mary" },
 ];
 
 /**
