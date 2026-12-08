@@ -410,8 +410,8 @@ export const uses: { group: string; items: [name: string, note?: string][] }[] =
 		group: "Camera",
 		items: [
 			["Canon EOS R6 Mark II"],
-			["Canon EF 70-200mm f/2.8L IS III"],
-			["Tamron SP 24-70mm f/2.8 G2"],
+			["Canon RF 70-200mm f/2.8L"],
+			["Canon RF 24-70mm f/2.8L"],
 			["Sigma 85mm f/1.4 Art"],
 		],
 	},
@@ -420,7 +420,6 @@ export const uses: { group: string; items: [name: string, note?: string][] }[] =
 		items: [
 			["CullMonster", "Culling, my own app"],
 			["Lightroom Classic", "Edits"],
-			["Topaz Photo AI", "Noise reduction"],
 			["Premiere Pro", "Video"],
 			["SmugMug", "Client galleries"],
 		],
