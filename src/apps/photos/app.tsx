@@ -35,7 +35,7 @@ function Photos() {
 					<span className="tabular-nums">{index + 1} / {count}</span>
 				</span>
 			)}
-			<a href={gallery.site} target="_blank" rel="noreferrer" className="underline underline-offset-2">pottsshotts.com</a>
+			<a href={gallery.album} target="_blank" rel="noreferrer" className="underline underline-offset-2">All {gallery.albumCount} photos</a>
 		</div>
 	);
 

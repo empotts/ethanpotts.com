@@ -113,7 +113,7 @@ function photosPage() {
 	return [
 		`# Photos: ${gallery.title}`,
 		"",
-		`Marching arts and sports photography from PottsShotts Photography. More galleries at ${gallery.site}.`,
+		`Marching arts and sports photography from PottsShotts Photography. The full album (${gallery.albumCount} photos) is at ${gallery.album}; more galleries at ${gallery.site}.`,
 		"",
 		...gallery.photos.map((path, i) => `- [Photo ${i + 1}](${photoUrl(path, "XL")})`),
 	].join("\n");

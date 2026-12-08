@@ -377,6 +377,9 @@ export const currently = [
 export const gallery = {
 	title: "Best of 2025",
 	site: "https://pottsshotts.com",
+	/** The whole album on SmugMug. */
+	album: "https://photos.pottsshotts.com/Best-of-2025",
+	albumCount: 294,
 	base: "https://photos.smugmug.com/Best-of-2025",
 	photos: [
 		"i-LtmmBZZ/0/LfwPZmzLStjx8bjqQjNNfHQxtQmjSJTQZr9C6QQ9x/{s}/EMP_5089-{s}.jpg",
