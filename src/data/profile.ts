@@ -4,6 +4,8 @@
  * Career and education come from Ethan's LinkedIn (linkedin.com/in/ethanmpotts).
  */
 
+import { bestOf2025 } from "./best-of-2025";
+
 export const profile = {
 	name: "Ethan Potts",
 	first: "Ethan",
@@ -371,10 +373,7 @@ export const currently = [
 	{ label: "Reading", value: "Project Hail Mary" },
 ];
 
-/**
- * 20 photos picked at random from the Best of 2025 album, served from SmugMug.
- * Each path has `{s}` where SmugMug's size code goes (M, L, XL, X2, X3).
- */
+/** The Photos window shows 20 random photos from the whole Best of 2025 album on each visit. */
 export const gallery = {
 	title: "Best of 2025",
 	site: "https://pottsshotts.com",
@@ -382,28 +381,9 @@ export const gallery = {
 	album: "https://photos.pottsshotts.com/Best-of-2025",
 	albumCount: 294,
 	base: "https://photos.smugmug.com/Best-of-2025",
-	photos: [
-		"i-tnTZzXr/0/L2xLs7CXJfZnWW9BnLwbbsXFW7k96t4KBPShBhWHQ/{s}/EMP_2344-{s}.jpg",
-		"i-xDF6zTN/0/NPP2mZCLHCZ935tNMz2DLdNcdKwnv584JGpmxx5qq/{s}/EMP_2339-{s}.jpg",
-		"i-JZPmxxM/0/MM9GztnhKJ8bshsM3QRXt5WzMBZjtx5ZpwK3Q9VTw/{s}/EMP_0495-{s}.jpg",
-		"i-HdZW4tz/0/Knw7gTMbvtZVC2sW7MzqdjpW9F9GzPK5vb24Tvv3B/{s}/EMP_0469-{s}.jpg",
-		"i-mkZFkf5/0/MNhfmvrJG3pCwJnF36jXSvxnvmxV2XVpMGM3qJNqn/{s}/EMP_1965-{s}.jpg",
-		"i-TjCXZBH/0/LnxBj3WG26gpZpVzK5P64z5rM4Dtk99rCm8CvJ2M7/{s}/EMP_1645-{s}.jpg",
-		"i-zD7CdxC/0/NVh5KpPd3HQg2rsrzsCksN2trXt7rQTtQdTnLH98m/{s}/EMP_0433-{s}.jpg",
-		"i-qnF392S/0/KWLSW8FfW53d6xWWqgWQr5drbRSVDDwHSMWVjZ7wf/{s}/EMP_4296-{s}.jpg",
-		"i-v8xR8zK/0/KRCcL9H3nw6sMNRk7LhKdpPNxJGgKQw9Cv8fgFsng/{s}/EMP_6182-{s}.jpg",
-		"i-PfWBkC3/0/MWvLDL89GPPtQ53HhfkbZ8vJh93mB6KntJKCVBwk5/{s}/EMP_0186-{s}.jpg",
-		"i-Lt6xdFx/0/MQBjnsv8QrJ8x9TWkF9G6SGnT3G7NVCfKfHwwWk5Q/{s}/EMP_0927-{s}.jpg",
-		"i-bw57V6t/0/KfnVx9vgqCv996QFCDHtpBtHnJwJQGTw33jhbnt8h/{s}/EMP_1900-{s}.jpg",
-		"i-qbn8SCV/0/L43QbspsFVBL632qQJh8QT8rJrgN2PhnbTbrsZpT3/{s}/EMP_0145-{s}.jpg",
-		"i-zVbcDC4/0/K66QRLp7KVxv2XP4JG5V43tM7PxX6dqBh7PVdn8xV/{s}/EMP_0142-{s}.jpg",
-		"i-Gc2Vh35/0/M8L3Gqmfmm55hFZ9MnGrdtbjwPZS2tfBNj8SzvdpZ/{s}/EMP_1806-{s}.jpg",
-		"i-QkQ8Rwm/0/LpTmW9mmTLzXFxQVkcX3Rr4TvXnN9Z4bsW43fgZLk/{s}/EMP_1406-2-{s}.jpg",
-		"i-8sd67JF/0/LHWHqg3V9LwWF36tnpdnHCP3RCLfBB7MPsqgM4sFb/{s}/EMP_2086-{s}.jpg",
-		"i-Z2SZfFV/0/Lr4qJFnD3jpw5ZVvKjmS6HWrsbJtMGdQ4FhfJJ8kL/{s}/EMP_1546-4-{s}.jpg",
-		"i-j2VzgN6/0/KQ29vCtBt457MkzMW969s6PJppcVDPBRzgqFJGvHH/{s}/EMP_0930-{s}.jpg",
-		"i-NKR5Npv/0/NhTdDz7q6qrVWzkSMQ45KXXNWdKLptBsnM9VGfhRx/{s}/EMP_5983-{s}.jpg",
-	] as string[],
+	/** Every photo in the album; the window picks `shown` of them at random. */
+	photos: bestOf2025,
+	shown: 20,
 };
 
 /** The Uses window (/uses): gear and software. */
