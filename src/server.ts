@@ -1,17 +1,24 @@
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 import { agentResponse, linkHeader, pageParam, wantsMarkdown } from "@/lib/agents";
 import { isTerminalClient, terminalPage } from "@/lib/terminal";
+import { recordTraffic } from "@/lib/traffic";
 
 export default createServerEntry({
 	async fetch(request, ...rest) {
 		const agent = agentResponse(request);
-		if (agent) return agent;
+		if (agent) {
+			const { pathname } = new URL(request.url);
+			const kind = pathname === "/sitemap.xml" ? "sitemap" : pathname === "/llms.txt" ? "llms" : "markdown";
+			recordTraffic(request, kind, agent.status);
+			return agent;
+		}
 
 		// `curl ethanpotts.com`: styled text instead of a wall of HTML.
 		if ((request.method === "GET" || request.method === "HEAD") && isTerminalClient(request)) {
 			const url = new URL(request.url);
 			const text = terminalPage(url.pathname, url.searchParams.get("color") !== "0", pageParam(request));
 			if (text) {
+				recordTraffic(request, "terminal", 200);
 				return new Response(request.method === "HEAD" ? null : text, {
 					headers: {
 						"content-type": "text/plain; charset=utf-8",
@@ -38,6 +45,7 @@ export default createServerEntry({
 		const response = await handler.fetch(req, ...rest);
 
 		if (!response.headers.get("content-type")?.startsWith("text/html")) return response;
+		if (request.method === "GET") recordTraffic(request, "html", response.status);
 		const headers = new Headers(response.headers);
 		headers.append("link", linkHeader(new URL(request.url).pathname));
 		headers.append("vary", "Accept, User-Agent");

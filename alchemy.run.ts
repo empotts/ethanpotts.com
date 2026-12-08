@@ -11,6 +11,11 @@ export const Database = Cloudflare.D1.Database(
 	})),
 );
 
+// Per-request traffic events (page kind, path, client type), queried with SQL.
+export const Traffic = Cloudflare.AnalyticsEngine.Dataset("Traffic", {
+	dataset: "ethanpotts_traffic",
+});
+
 export class Website extends Cloudflare.Website.Vite<Website>()(
 	"Website",
 	Alchemy.Stack.useSync((stack) => ({
@@ -23,8 +28,14 @@ export class Website extends Cloudflare.Website.Vite<Website>()(
 		assets: {
 			runWorkerFirst: false,
 		},
+		observability: {
+			enabled: true,
+			logs: { enabled: true, invocationLogs: true, headSamplingRate: 1 },
+			traces: { enabled: true, headSamplingRate: 1 },
+		},
 		env: {
 			DB: Database,
+			TRAFFIC: Traffic,
 			BETTER_AUTH_URL: Config.String("BETTER_AUTH_URL"),
 			BETTER_AUTH_SECRET: Config.Redacted("BETTER_AUTH_SECRET"),
 			ADMIN_OWNER_EMAIL: Config.Redacted("ADMIN_OWNER_EMAIL"),
