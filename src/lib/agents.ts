@@ -10,7 +10,7 @@
  * a conversion of the desktop's HTML would.
  */
 import { appsIn } from "@/apps/index";
-import { awards, education, experience, gallery, now, photoUrl, profile, publicProjects, skills, uses } from "@/data/profile";
+import { awards, education, experience, currently, gallery, photoUrl, profile, publicProjects, skills, uses } from "@/data/profile";
 import { formatDay } from "@/lib/dates";
 import { SITE_URL } from "@/lib/seo";
 import { posts } from "@/posts/content";
@@ -19,7 +19,6 @@ const abs = (path: string) => new URL(path, SITE_URL).toString();
 
 /** The site's pages, for the markdown home page, llms.txt and the sitemap. */
 const pages: [label: string, path: string, about: string][] = [
-	["Now", "/now", "what I'm up to lately"],
 	["Projects", "/projects", "apps, games and tools I've built"],
 	["Work", "/resume", "experience, education, skills and awards"],
 	["Writing", "/blog", "posts"],
@@ -35,7 +34,9 @@ function home() {
 		"",
 		profile.shortBio.join("\n\n"),
 		"",
-		...(posts[0] ? [`- Latest post: [${posts[0].data.title}](${abs(`/blog/${posts[0].slug}`)})`, ""] : []),
+		...currently.map((c) => `- ${c.label}: ${c.value}`),
+		...(posts[0] ? [`- Latest post: [${posts[0].data.title}](${abs(`/blog/${posts[0].slug}`)})`] : []),
+		"",
 		"## Pages",
 		"",
 		...pages.map(([label, path, about]) => `- [${label}](${abs(path)}): ${about}`),
@@ -101,17 +102,6 @@ function workPage() {
 		"## Honors and awards",
 		"",
 		...awards.map((a) => `- ${a.name}, ${a.from} (${a.year}). ${a.note}`),
-	].join("\n");
-}
-
-function nowPage() {
-	return [
-		"# Now",
-		"",
-		...now.items.map((c) => `- ${c.label}: ${c.value}`),
-		...(posts[0] ? [`- Latest post: [${posts[0].data.title}](${abs(`/blog/${posts[0].slug}`)})`] : []),
-		"",
-		`Updated ${formatDay(now.updated)}.`,
 	].join("\n");
 }
 
@@ -188,7 +178,6 @@ function appPage(id: string) {
 export function pageMarkdown(pathname: string, page = 1): string | null {
 	const path = pathname.replace(/\/+$/, "") || "/";
 	if (path === "/") return home();
-	if (path === "/now") return nowPage();
 	if (path === "/uses") return usesPage();
 	if (path === "/photos") return photosPage();
 	if (path === "/projects") return projectsPage();
@@ -227,7 +216,7 @@ function sitemap() {
 	const latest = posts.map((p) => p.data.updated ?? p.data.date).filter(Boolean).sort().at(-1);
 	const urls: { loc: string; lastmod?: string }[] = [
 		{ loc: abs("/") },
-		...pages.map(([, path]) => ({ loc: abs(path), lastmod: path === "/blog" ? latest : path === "/now" ? now.updated : undefined })),
+		...pages.map(([, path]) => ({ loc: abs(path), lastmod: path === "/blog" ? latest : undefined })),
 		...posts.map((p) => ({ loc: abs(`/blog/${p.slug}`), lastmod: p.data.updated ?? p.data.date })),
 		...games().map((g) => ({ loc: abs(`/apps/${g.id}`) })),
 	];
@@ -244,7 +233,7 @@ const stamp = (day: string) => `${day}T12:00:00Z`;
 /** https://www.rfc-editor.org/rfc/rfc4287: every published post, newest first. */
 function atomFeed() {
 	const dated = posts.filter((p) => p.data.date);
-	const updated = dated.map((p) => p.data.updated ?? p.data.date ?? "").sort().at(-1) ?? now.updated;
+	const updated = dated.map((p) => p.data.updated ?? p.data.date ?? "").sort().at(-1) ?? "2026-01-01";
 	const entries = dated.map((p) => {
 		const url = abs(`/blog/${p.slug}`);
 		return [

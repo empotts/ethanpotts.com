@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivateRouteImport } from './routes/_private'
 import { Route as AboutMeRouteImport } from './routes/about-me'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as NowRouteImport } from './routes/now'
 import { Route as PhotosRouteImport } from './routes/photos'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResumeRouteImport } from './routes/resume'
@@ -41,11 +40,6 @@ const AboutMeRoute = AboutMeRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NowRoute = NowRouteImport.update({
-  id: '/now',
-  path: '/now',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PhotosRoute = PhotosRouteImport.update({
@@ -98,7 +92,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-me': typeof AboutMeRoute
   '/login': typeof LoginRoute
-  '/now': typeof NowRoute
   '/photos': typeof PhotosRoute
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
@@ -113,7 +106,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-me': typeof AboutMeRoute
   '/login': typeof LoginRoute
-  '/now': typeof NowRoute
   '/photos': typeof PhotosRoute
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
@@ -130,7 +122,6 @@ export interface FileRoutesById {
   '/_private': typeof PrivateRouteWithChildren
   '/about-me': typeof AboutMeRoute
   '/login': typeof LoginRoute
-  '/now': typeof NowRoute
   '/photos': typeof PhotosRoute
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
@@ -147,7 +138,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about-me'
     | '/login'
-    | '/now'
     | '/photos'
     | '/projects'
     | '/resume'
@@ -162,7 +152,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about-me'
     | '/login'
-    | '/now'
     | '/photos'
     | '/projects'
     | '/resume'
@@ -178,7 +167,6 @@ export interface FileRouteTypes {
     | '/_private'
     | '/about-me'
     | '/login'
-    | '/now'
     | '/photos'
     | '/projects'
     | '/resume'
@@ -195,7 +183,6 @@ export interface RootRouteChildren {
   PrivateRoute: typeof PrivateRouteWithChildren
   AboutMeRoute: typeof AboutMeRoute
   LoginRoute: typeof LoginRoute
-  NowRoute: typeof NowRoute
   PhotosRoute: typeof PhotosRoute
   ProjectsRoute: typeof ProjectsRoute
   ResumeRoute: typeof ResumeRoute
@@ -234,13 +221,6 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/now': {
-      id: '/now'
-      path: '/now'
-      fullPath: '/now'
-      preLoaderRoute: typeof NowRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/photos': {
@@ -325,7 +305,6 @@ const rootRouteChildren: RootRouteChildren = {
   PrivateRoute: PrivateRouteWithChildren,
   AboutMeRoute: AboutMeRoute,
   LoginRoute: LoginRoute,
-  NowRoute: NowRoute,
   PhotosRoute: PhotosRoute,
   ProjectsRoute: ProjectsRoute,
   ResumeRoute: ResumeRoute,

@@ -364,15 +364,11 @@ export const skills = {
 /** Frames photographed this marching season. Shown only in the Paper theme; hidden while null. */
 export const seasonFrames: number | null = null;
 
-/** The Now window (/now): what I'm up to lately. Bump `updated` whenever a line changes. */
-export const now = {
-	updated: "2026-12-08",
-	items: [
-		{ label: "Building", value: "Evals for agent systems" },
-		{ label: "Learning", value: "AI engineering" },
-		{ label: "Photographing", value: "Razorback game days" },
-	],
-};
+export const currently = [
+	{ label: "Building", value: "Evals for agent systems" },
+	{ label: "Learning", value: "AI engineering" },
+	{ label: "Photographing", value: "Razorback game days" },
+];
 
 /**
  * Best of 2025, in the same order as the portfolio on pottsshotts.com, served from SmugMug.
