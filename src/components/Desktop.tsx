@@ -87,7 +87,7 @@ export function Desktop({ posts, children }: { posts: PostSummary[]; children: R
 		else if (current === "post") navigate({ to: "/" });
 	}, [opened, current, navigate]);
 
-	// "Clean up desktop" leaves only About, so it leaves any page's address too. Otherwise
+	// The EP home button leaves only About, so it leaves any page's address too. Otherwise
 	// the page's window (Writing on /blog) would stay on screen without being one of the
 	// open windows, and tiling would lay About over it.
 	const genAt = useRef(gen);

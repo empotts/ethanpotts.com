@@ -4,7 +4,7 @@ import { formatTime, setH24, useH24, useNow } from "../clock";
 import { type IconName, PixelIcon } from "../icons";
 import { Logo } from "../Logo";
 import { THEMES, useCrt, useTheme } from "../theme";
-import { openWin, resetDesk, setTiled, useTileSetting } from "../windows";
+import { resetDesk, setTiled, useTileSetting } from "../windows";
 
 /** One launchable thing, as the menu bar and desktop show it. */
 export type DesktopApp = { id: string; icon: IconName | "logo"; label: string; onOpen: (from?: Element) => void; info: [string, string][] };
@@ -104,6 +104,7 @@ function ThemeMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () =>
 			<button type="button" aria-pressed={crt} className={menuItem} onClick={() => setCrt(!crt)}>
 				<span className="w-3" aria-hidden>{crt ? "✓" : ""}</span>CRT glass
 			</button>
+			<TileToggle />
 		</ToolbarMenu>
 	);
 }
@@ -121,27 +122,22 @@ function AppShortcut({ app, onLaunch, compact = false }: { app: DesktopApp; onLa
 function TileToggle() {
 	const on = useTileSetting();
 	return (
-		<button type="button" aria-pressed={on} className="hidden min-h-11 w-full items-center justify-between gap-3 px-3 text-left hover:bg-black hover:text-white min-[900px]:flex" onClick={() => setTiled(!on)}>
-			Tile windows
-			<span aria-hidden>{on ? "✓" : ""}</span>
+		<button type="button" aria-pressed={on} className="hidden min-h-11 w-full items-center gap-2 px-3 text-left hover:bg-black hover:text-white min-[721px]:min-h-8 min-[900px]:flex" onClick={() => setTiled(!on)}>
+			<span className="w-3" aria-hidden>{on ? "✓" : ""}</span>Tile windows
 		</button>
 	);
 }
 
 export function MenuBar({ apps }: { apps: DesktopApp[] }) {
-	const [menu, setMenu] = useState<"site" | "apps" | "theme" | null>(null);
+	const [menu, setMenu] = useState<"apps" | "theme" | null>(null);
 	const close = () => setMenu(null);
-	const toggle = (name: "site" | "apps" | "theme") => () => setMenu((m) => m === name ? null : name);
+	const toggle = (name: "apps" | "theme") => () => setMenu((m) => m === name ? null : name);
 	const launch = (app: DesktopApp, el: Element) => { close(); app.onOpen(el); if (window.matchMedia("(max-width: 720px)").matches) window.scrollTo(0, 0); };
 	return (
 		<div className="menu-bar saver-fade fixed inset-x-0 top-0 z-[100] flex h-12 items-center gap-0.5 border-b-2 border-black bg-white px-2 font-ui text-sm min-[721px]:h-8 min-[721px]:gap-1 min-[721px]:text-[15px]">
-			<ToolbarMenu name="Ethan Potts menu" label="EP" open={menu === "site"} onToggle={toggle("site")} onClose={close}>
-				<button type="button" className="block min-h-11 w-full px-3 text-left hover:bg-black hover:text-white" onClick={(e) => { openWin("about", { from: e.currentTarget }); close(); }}>About Ethan</button>
-				<button type="button" className="block min-h-11 w-full px-3 text-left hover:bg-black hover:text-white" onClick={(e) => { openWin("contact", { from: e.currentTarget }); close(); }}>Contact</button>
-				<div className="my-1 border-t border-dashed border-black" />
-				<button type="button" className="block min-h-11 w-full px-3 text-left hover:bg-black hover:text-white" onClick={() => { resetDesk(); close(); }}>Clean up desktop</button>
-				<TileToggle />
-			</ToolbarMenu>
+			{/* Home: back to the desktop as it first opens, with only About on it. */}
+			<Link to="/" onClick={() => { close(); resetDesk(); }} aria-label="Home" title="Home"
+				className="flex min-h-11 min-w-11 items-center justify-center px-2 hover:bg-black hover:text-white min-[721px]:min-h-7 min-[721px]:px-3">EP</Link>
 			<Link to="/projects" className="flex min-h-11 items-center px-2 hover:bg-black hover:text-white min-[721px]:min-h-7 min-[721px]:px-3">Projects</Link>
 			<Link to="/resume" className="hidden px-3 py-0.5 hover:bg-black hover:text-white min-[721px]:block">Work</Link>
 			<Link to="/blog" className="hidden px-3 py-0.5 hover:bg-black hover:text-white min-[721px]:block">Writing</Link>
