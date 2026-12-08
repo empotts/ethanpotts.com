@@ -371,7 +371,7 @@ export const currently = [
 ];
 
 /**
- * Best of 2025, in the same order as the portfolio on pottsshotts.com, served from SmugMug.
+ * 20 photos picked at random from the Best of 2025 album, served from SmugMug.
  * Each path has `{s}` where SmugMug's size code goes (M, L, XL, X2, X3).
  */
 export const gallery = {
@@ -382,24 +382,26 @@ export const gallery = {
 	albumCount: 294,
 	base: "https://photos.smugmug.com/Best-of-2025",
 	photos: [
-		"i-LtmmBZZ/0/LfwPZmzLStjx8bjqQjNNfHQxtQmjSJTQZr9C6QQ9x/{s}/EMP_5089-{s}.jpg",
-		"i-nBRzVq6/0/LvnTXdkJJ3Wwc3xpJwrxgVN6GF2sPFLRSc4RWQcTq/{s}/EMP_0178-{s}.jpg",
-		"i-CNPPXLt/0/NFZqLtWqr3Tqt4J4k7xCxf88NQmpWLBj7HFcQrm6n/{s}/EMP_1156-{s}.jpg",
-		"i-9C2Tshj/0/LFNcNDRmRcRSxvN5gGG8tqZBZsXpBC2n5f2x6CBBn/{s}/EMP_0531-{s}.jpg",
-		"i-zdTxC7P/0/MjbRStmprrxHXQd9HmXtfhxjb8nmmv4Qh37gV2842/{s}/FINAL%20-%20EMP_7366-{s}.jpg",
-		"i-xd7vcNS/0/MBZZXhLCJrj37SwJmHHsvs7xpsQFb2GRngqhVJ5rQ/{s}/EMP_1816-{s}.jpg",
-		"i-bfNTzBp/0/K5H7qMx9RNGzBWKFGzNK4TsdSWXrbPZNQQqSHmxdc/{s}/EMP_4259-{s}.jpg",
-		"i-9TZgCz8/0/KDJjVwvJGNGQ5Csp5c6NVx4PPD8S8mBmXWFgTKrQz/{s}/EMP_1615-{s}.jpg",
-		"i-htNjTJ9/0/KVtX5q6wXn6BmRVfx5JxLpgZb9P3HBwTTVCQzX2qQ/{s}/FINAL%20-%20EMP_6984-{s}.jpg",
-		"i-b52nSLd/0/L6fbFHZmS3DC2nqDFSCPMqJ9NmQcVtcJ53qk4m7S7/{s}/EMP_1573-{s}.jpg",
-		"i-d6V4M8t/0/NCJj8k7sTrnb8Cs2Gj4mwGb45pHjFRBnpnNwNd5v3/{s}/FINAL%20-%20EMP_4685-{s}.jpg",
-		"i-Brb426w/0/MJghtbfLcngnT9QHMJLbG3pgFdnJGTKKgDdHSNLht/{s}/EMP_5999-{s}.jpg",
-		"i-bGR3tfV/0/LVccGrxPbFSg2Z8cZhkwWMQLDCQ8pFKLTDvnvcdjQ/{s}/EMP_0831-{s}.jpg",
-		"i-rfddwJB/0/KxLZx39SGBsmQ39TsTSk8rgbVJm655MfhKSxppNkN/{s}/FINAL%20-%20EMP_1921-{s}.jpg",
-		"i-HK3Jvnv/0/LJ98rLhSZB9nDX9Jtx7P6XGdQbS254nHG6cFqVNCk/{s}/EMP_0265-{s}.jpg",
-		"i-tvsbGwP/0/KHkFFMWWFMczK3SBZNwCBVrKfv3QdwZQzWZ4kmktL/{s}/EMP_0705-{s}.jpg",
-		"i-SxxkfvQ/0/M5HsNrkZktbCdcxwgXh9Fk4fvszZgRb8FwbjvbJVS/{s}/EMP_1124-{s}.jpg",
-		"i-PnCnRDf/0/L9XHLnFmtN6GMBhFXhHcCCZH7vCDC7p5MfzcmqRr9/{s}/EMP_1478-{s}.jpg",
+		"i-tnTZzXr/0/L2xLs7CXJfZnWW9BnLwbbsXFW7k96t4KBPShBhWHQ/{s}/EMP_2344-{s}.jpg",
+		"i-xDF6zTN/0/NPP2mZCLHCZ935tNMz2DLdNcdKwnv584JGpmxx5qq/{s}/EMP_2339-{s}.jpg",
+		"i-JZPmxxM/0/MM9GztnhKJ8bshsM3QRXt5WzMBZjtx5ZpwK3Q9VTw/{s}/EMP_0495-{s}.jpg",
+		"i-HdZW4tz/0/Knw7gTMbvtZVC2sW7MzqdjpW9F9GzPK5vb24Tvv3B/{s}/EMP_0469-{s}.jpg",
+		"i-mkZFkf5/0/MNhfmvrJG3pCwJnF36jXSvxnvmxV2XVpMGM3qJNqn/{s}/EMP_1965-{s}.jpg",
+		"i-TjCXZBH/0/LnxBj3WG26gpZpVzK5P64z5rM4Dtk99rCm8CvJ2M7/{s}/EMP_1645-{s}.jpg",
+		"i-zD7CdxC/0/NVh5KpPd3HQg2rsrzsCksN2trXt7rQTtQdTnLH98m/{s}/EMP_0433-{s}.jpg",
+		"i-qnF392S/0/KWLSW8FfW53d6xWWqgWQr5drbRSVDDwHSMWVjZ7wf/{s}/EMP_4296-{s}.jpg",
+		"i-v8xR8zK/0/KRCcL9H3nw6sMNRk7LhKdpPNxJGgKQw9Cv8fgFsng/{s}/EMP_6182-{s}.jpg",
+		"i-PfWBkC3/0/MWvLDL89GPPtQ53HhfkbZ8vJh93mB6KntJKCVBwk5/{s}/EMP_0186-{s}.jpg",
+		"i-Lt6xdFx/0/MQBjnsv8QrJ8x9TWkF9G6SGnT3G7NVCfKfHwwWk5Q/{s}/EMP_0927-{s}.jpg",
+		"i-bw57V6t/0/KfnVx9vgqCv996QFCDHtpBtHnJwJQGTw33jhbnt8h/{s}/EMP_1900-{s}.jpg",
+		"i-qbn8SCV/0/L43QbspsFVBL632qQJh8QT8rJrgN2PhnbTbrsZpT3/{s}/EMP_0145-{s}.jpg",
+		"i-zVbcDC4/0/K66QRLp7KVxv2XP4JG5V43tM7PxX6dqBh7PVdn8xV/{s}/EMP_0142-{s}.jpg",
+		"i-Gc2Vh35/0/M8L3Gqmfmm55hFZ9MnGrdtbjwPZS2tfBNj8SzvdpZ/{s}/EMP_1806-{s}.jpg",
+		"i-QkQ8Rwm/0/LpTmW9mmTLzXFxQVkcX3Rr4TvXnN9Z4bsW43fgZLk/{s}/EMP_1406-2-{s}.jpg",
+		"i-8sd67JF/0/LHWHqg3V9LwWF36tnpdnHCP3RCLfBB7MPsqgM4sFb/{s}/EMP_2086-{s}.jpg",
+		"i-Z2SZfFV/0/Lr4qJFnD3jpw5ZVvKjmS6HWrsbJtMGdQ4FhfJJ8kL/{s}/EMP_1546-4-{s}.jpg",
+		"i-j2VzgN6/0/KQ29vCtBt457MkzMW969s6PJppcVDPBRzgqFJGvHH/{s}/EMP_0930-{s}.jpg",
+		"i-NKR5Npv/0/NhTdDz7q6qrVWzkSMQ45KXXNWdKLptBsnM9VGfhRx/{s}/EMP_5983-{s}.jpg",
 	] as string[],
 };
 
