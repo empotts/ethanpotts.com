@@ -8,7 +8,7 @@ export default createServerEntry({
 		const agent = agentResponse(request);
 		if (agent) {
 			const { pathname } = new URL(request.url);
-			const kind = pathname === "/sitemap.xml" ? "sitemap" : pathname === "/llms.txt" ? "llms" : "markdown";
+			const kind = pathname === "/sitemap.xml" ? "sitemap" : pathname === "/llms.txt" ? "llms" : pathname === "/feed.xml" ? "feed" : "markdown";
 			recordTraffic(request, kind, agent.status);
 			return agent;
 		}

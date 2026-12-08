@@ -27,6 +27,7 @@ export const Route = createRootRoute({
 			{ rel: "icon", href: "/EP.ico", sizes: "any" },
 			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 			{ rel: "manifest", href: "/manifest.json" },
+			{ rel: "alternate", type: "application/atom+xml", title: profile.name, href: "/feed.xml" },
 		],
 		scripts: [{ children: themeBootScript + readingBootScript }],
 	}),

@@ -3,7 +3,7 @@ import { useDesktopData } from "@/components/desktop/data";
 import { useState } from "react";
 import { Logo } from "@/components/Logo";
 import { Window } from "@/components/Window";
-import { currently, profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { defineApp } from "../define";
 import { appVersion } from "../version";
 
@@ -22,26 +22,19 @@ function About() {
 				</div>
 				<p className="mt-5">{profile.intro}</p>
 				<p className="mt-3 text-sm">{profile.shortBio[1]}</p>
-				<div className="mt-5 border-2 border-black p-3 text-sm">
-					{currently.map((c) => (
-						<div key={c.label} className="flex gap-3">
-							<span className="w-32 shrink-0">{c.label}</span>
-							<span>{c.value}</span>
-						</div>
-					))}
-					{latest && (
-						<div className="flex gap-3">
-							<span className="w-32 shrink-0">Latest post</span>
-							<Link to="/blog/$slug" params={{ slug: latest.slug }} className="underline underline-offset-2">
-								{latest.data.title}
-							</Link>
-						</div>
-					)}
-				</div>
+				{latest && (
+					<div className="mt-5 flex gap-3 border-2 border-black p-3 text-sm">
+						<span className="w-32 shrink-0">Latest post</span>
+						<Link to="/blog/$slug" params={{ slug: latest.slug }} className="underline underline-offset-2">
+							{latest.data.title}
+						</Link>
+					</div>
+				)}
 				<CurlCallout />
 				<div className="mt-5 flex flex-wrap gap-3">
 					<Link to="/projects" className="btn btn-default">Projects</Link>
 					<Link to="/resume" className="btn">Work</Link>
+					<Link to="/now" className="btn">Now</Link>
 				</div>
 			</div>
 		</Window>

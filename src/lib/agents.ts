@@ -10,12 +10,22 @@
  * a conversion of the desktop's HTML would.
  */
 import { appsIn } from "@/apps/index";
-import { awards, currently, education, experience, profile, publicProjects, skills } from "@/data/profile";
+import { awards, education, experience, gallery, now, photoUrl, profile, publicProjects, skills, uses } from "@/data/profile";
 import { formatDay } from "@/lib/dates";
 import { SITE_URL } from "@/lib/seo";
 import { posts } from "@/posts/content";
 
 const abs = (path: string) => new URL(path, SITE_URL).toString();
+
+/** The site's pages, for the markdown home page, llms.txt and the sitemap. */
+const pages: [label: string, path: string, about: string][] = [
+	["Now", "/now", "what I'm up to lately"],
+	["Projects", "/projects", "apps, games and tools I've built"],
+	["Work", "/resume", "experience, education, skills and awards"],
+	["Writing", "/blog", "posts"],
+	["Photos", "/photos", "marching arts and sports photography"],
+	["Uses", "/uses", "camera gear, software and computers"],
+];
 
 function home() {
 	return [
@@ -25,14 +35,10 @@ function home() {
 		"",
 		profile.shortBio.join("\n\n"),
 		"",
-		...currently.map((c) => `- ${c.label}: ${c.value}`),
-		...(posts[0] ? [`- Latest post: [${posts[0].data.title}](${abs(`/blog/${posts[0].slug}`)})`] : []),
-		"",
+		...(posts[0] ? [`- Latest post: [${posts[0].data.title}](${abs(`/blog/${posts[0].slug}`)})`, ""] : []),
 		"## Pages",
 		"",
-		`- [Projects](${abs("/projects")}): things I've built`,
-		`- [Work](${abs("/resume")}): experience, education and awards`,
-		`- [Writing](${abs("/blog")}): posts`,
+		...pages.map(([label, path, about]) => `- [${label}](${abs(path)}): ${about}`),
 		"",
 		"## Contact",
 		"",
@@ -98,6 +104,31 @@ function workPage() {
 	].join("\n");
 }
 
+function nowPage() {
+	return [
+		"# Now",
+		"",
+		...now.items.map((c) => `- ${c.label}: ${c.value}`),
+		...(posts[0] ? [`- Latest post: [${posts[0].data.title}](${abs(`/blog/${posts[0].slug}`)})`] : []),
+		"",
+		`Updated ${formatDay(now.updated)}.`,
+	].join("\n");
+}
+
+function usesPage() {
+	return ["# Uses", "", ...uses.flatMap((g) => [`## ${g.group}`, "", ...g.items.map(([name, note]) => `- ${name}${note ? `: ${note}` : ""}`), ""])].join("\n").trimEnd();
+}
+
+function photosPage() {
+	return [
+		`# Photos: ${gallery.title}`,
+		"",
+		`Marching arts and sports photography from PottsShotts Photography. More galleries at ${gallery.site}.`,
+		"",
+		...gallery.photos.map((path, i) => `- [Photo ${i + 1}](${photoUrl(path, "XL")})`),
+	].join("\n");
+}
+
 function postLine(p: (typeof posts)[number]) {
 	const date = p.data.date ? ` (${formatDay(p.data.date)})` : "";
 	return `- [${p.data.title}](${abs(`/blog/${p.slug}`)})${date}${p.data.description ? `: ${p.data.description}` : ""}`;
@@ -157,6 +188,9 @@ function appPage(id: string) {
 export function pageMarkdown(pathname: string, page = 1): string | null {
 	const path = pathname.replace(/\/+$/, "") || "/";
 	if (path === "/") return home();
+	if (path === "/now") return nowPage();
+	if (path === "/uses") return usesPage();
+	if (path === "/photos") return photosPage();
 	if (path === "/projects") return projectsPage();
 	if (path === "/resume") return workPage();
 	if (path === "/blog") return blogIndex(page);
@@ -179,9 +213,8 @@ function llmsTxt() {
 		"## Pages",
 		"",
 		`- [About](${abs("/")}): who I am and how to reach me`,
-		`- [Projects](${abs("/projects")}): apps, games and tools I've built`,
-		`- [Work](${abs("/resume")}): experience, education, skills and awards`,
-		`- [Writing](${abs("/blog")}): index of posts`,
+		...pages.map(([label, path, about]) => `- [${label}](${abs(path)}): ${about}`),
+		`- [Feed](${abs("/feed.xml")}): Atom feed of posts`,
 		"",
 		"## Posts",
 		"",
@@ -194,9 +227,7 @@ function sitemap() {
 	const latest = posts.map((p) => p.data.updated ?? p.data.date).filter(Boolean).sort().at(-1);
 	const urls: { loc: string; lastmod?: string }[] = [
 		{ loc: abs("/") },
-		{ loc: abs("/projects") },
-		{ loc: abs("/resume") },
-		{ loc: abs("/blog"), lastmod: latest },
+		...pages.map(([, path]) => ({ loc: abs(path), lastmod: path === "/blog" ? latest : path === "/now" ? now.updated : undefined })),
 		...posts.map((p) => ({ loc: abs(`/blog/${p.slug}`), lastmod: p.data.updated ?? p.data.date })),
 		...games().map((g) => ({ loc: abs(`/apps/${g.id}`) })),
 	];
@@ -204,6 +235,44 @@ function sitemap() {
 		.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}</url>`)
 		.join("\n");
 	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** Atom wants full timestamps; posts carry days. */
+const stamp = (day: string) => `${day}T12:00:00Z`;
+
+/** https://www.rfc-editor.org/rfc/rfc4287: every published post, newest first. */
+function atomFeed() {
+	const dated = posts.filter((p) => p.data.date);
+	const updated = dated.map((p) => p.data.updated ?? p.data.date ?? "").sort().at(-1) ?? now.updated;
+	const entries = dated.map((p) => {
+		const url = abs(`/blog/${p.slug}`);
+		return [
+			"  <entry>",
+			`    <title>${xml(p.data.title)}</title>`,
+			`    <link href="${url}"/>`,
+			`    <id>${url}</id>`,
+			`    <published>${stamp(p.data.date ?? "")}</published>`,
+			`    <updated>${stamp(p.data.updated ?? p.data.date ?? "")}</updated>`,
+			...(p.data.description ? [`    <summary>${xml(p.data.description)}</summary>`] : []),
+			...p.data.tags.map((t) => `    <category term="${xml(t)}"/>`),
+			"  </entry>",
+		].join("\n");
+	});
+	return [
+		`<?xml version="1.0" encoding="utf-8"?>`,
+		`<feed xmlns="http://www.w3.org/2005/Atom">`,
+		`  <title>${xml(profile.name)}</title>`,
+		`  <subtitle>${xml(profile.intro)}</subtitle>`,
+		`  <link href="${abs("/feed.xml")}" rel="self"/>`,
+		`  <link href="${abs("/blog")}"/>`,
+		`  <id>${abs("/")}</id>`,
+		`  <updated>${stamp(updated)}</updated>`,
+		`  <author><name>${xml(profile.name)}</name><uri>${abs("/")}</uri></author>`,
+		...entries,
+		"</feed>",
+		"",
+	].join("\n");
 }
 
 const CACHE = "public, max-age=300";
@@ -242,6 +311,11 @@ export function agentResponse(request: Request): Response | null {
 			headers: { "content-type": "application/xml; charset=utf-8", "cache-control": CACHE },
 		});
 	}
+	if (pathname === "/feed.xml") {
+		return new Response(request.method === "HEAD" ? null : atomFeed(), {
+			headers: { "content-type": "application/atom+xml; charset=utf-8", "cache-control": CACHE },
+		});
+	}
 	if (pathname === "/llms.txt") {
 		return new Response(request.method === "HEAD" ? null : llmsTxt(), {
 			headers: { "content-type": "text/plain; charset=utf-8", "cache-control": CACHE },
@@ -256,7 +330,11 @@ export function agentResponse(request: Request): Response | null {
 
 /** Link header (RFC 8288) for HTML pages: the llms.txt index, the sitemap and the page's markdown twin. */
 export function linkHeader(pathname: string) {
-	const links = [`</llms.txt>; rel="describedby"; type="text/plain"`, `</sitemap.xml>; rel="sitemap"; type="application/xml"`];
+	const links = [
+		`</llms.txt>; rel="describedby"; type="text/plain"`,
+		`</sitemap.xml>; rel="sitemap"; type="application/xml"`,
+		`</feed.xml>; rel="alternate"; type="application/atom+xml"; title="Ethan Potts"`,
+	];
 	if (pageMarkdown(pathname)) links.push(`<${pathname}>; rel="alternate"; type="text/markdown"`);
 	return links.join(", ");
 }

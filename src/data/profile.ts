@@ -364,10 +364,83 @@ export const skills = {
 /** Frames photographed this marching season. Shown only in the Paper theme; hidden while null. */
 export const seasonFrames: number | null = null;
 
-export const currently = [
-	{ label: "Building", value: "Evals for agent systems" },
-	{ label: "Learning", value: "AI engineering" },
-	{ label: "Photographing", value: "Razorback game days" },
+/** The Now window (/now): what I'm up to lately. Bump `updated` whenever a line changes. */
+export const now = {
+	updated: "2026-12-08",
+	items: [
+		{ label: "Building", value: "Evals for agent systems" },
+		{ label: "Learning", value: "AI engineering" },
+		{ label: "Photographing", value: "Razorback game days" },
+	],
+};
+
+/**
+ * Best of 2025, in the same order as the portfolio on pottsshotts.com, served from SmugMug.
+ * Each path has `{s}` where SmugMug's size code goes (M, L, XL, X2, X3).
+ */
+export const gallery = {
+	title: "Best of 2025",
+	site: "https://pottsshotts.com",
+	base: "https://photos.smugmug.com/Best-of-2025",
+	photos: [
+		"i-LtmmBZZ/0/LfwPZmzLStjx8bjqQjNNfHQxtQmjSJTQZr9C6QQ9x/{s}/EMP_5089-{s}.jpg",
+		"i-nBRzVq6/0/LvnTXdkJJ3Wwc3xpJwrxgVN6GF2sPFLRSc4RWQcTq/{s}/EMP_0178-{s}.jpg",
+		"i-CNPPXLt/0/NFZqLtWqr3Tqt4J4k7xCxf88NQmpWLBj7HFcQrm6n/{s}/EMP_1156-{s}.jpg",
+		"i-9C2Tshj/0/LFNcNDRmRcRSxvN5gGG8tqZBZsXpBC2n5f2x6CBBn/{s}/EMP_0531-{s}.jpg",
+		"i-zdTxC7P/0/MjbRStmprrxHXQd9HmXtfhxjb8nmmv4Qh37gV2842/{s}/FINAL%20-%20EMP_7366-{s}.jpg",
+		"i-xd7vcNS/0/MBZZXhLCJrj37SwJmHHsvs7xpsQFb2GRngqhVJ5rQ/{s}/EMP_1816-{s}.jpg",
+		"i-bfNTzBp/0/K5H7qMx9RNGzBWKFGzNK4TsdSWXrbPZNQQqSHmxdc/{s}/EMP_4259-{s}.jpg",
+		"i-9TZgCz8/0/KDJjVwvJGNGQ5Csp5c6NVx4PPD8S8mBmXWFgTKrQz/{s}/EMP_1615-{s}.jpg",
+		"i-htNjTJ9/0/KVtX5q6wXn6BmRVfx5JxLpgZb9P3HBwTTVCQzX2qQ/{s}/FINAL%20-%20EMP_6984-{s}.jpg",
+		"i-b52nSLd/0/L6fbFHZmS3DC2nqDFSCPMqJ9NmQcVtcJ53qk4m7S7/{s}/EMP_1573-{s}.jpg",
+		"i-d6V4M8t/0/NCJj8k7sTrnb8Cs2Gj4mwGb45pHjFRBnpnNwNd5v3/{s}/FINAL%20-%20EMP_4685-{s}.jpg",
+		"i-Brb426w/0/MJghtbfLcngnT9QHMJLbG3pgFdnJGTKKgDdHSNLht/{s}/EMP_5999-{s}.jpg",
+		"i-bGR3tfV/0/LVccGrxPbFSg2Z8cZhkwWMQLDCQ8pFKLTDvnvcdjQ/{s}/EMP_0831-{s}.jpg",
+		"i-rfddwJB/0/KxLZx39SGBsmQ39TsTSk8rgbVJm655MfhKSxppNkN/{s}/FINAL%20-%20EMP_1921-{s}.jpg",
+		"i-HK3Jvnv/0/LJ98rLhSZB9nDX9Jtx7P6XGdQbS254nHG6cFqVNCk/{s}/EMP_0265-{s}.jpg",
+		"i-tvsbGwP/0/KHkFFMWWFMczK3SBZNwCBVrKfv3QdwZQzWZ4kmktL/{s}/EMP_0705-{s}.jpg",
+		"i-SxxkfvQ/0/M5HsNrkZktbCdcxwgXh9Fk4fvszZgRb8FwbjvbJVS/{s}/EMP_1124-{s}.jpg",
+		"i-PnCnRDf/0/L9XHLnFmtN6GMBhFXhHcCCZH7vCDC7p5MfzcmqRr9/{s}/EMP_1478-{s}.jpg",
+	] as string[],
+};
+
+/** The Uses window (/uses): gear and software. */
+export const uses: { group: string; items: [name: string, note?: string][] }[] = [
+	{
+		group: "Camera",
+		items: [
+			["Canon EOS R6 Mark II"],
+			["Canon EF 70-200mm f/2.8L IS III"],
+			["Tamron SP 24-70mm f/2.8 G2"],
+			["Sigma 85mm f/1.4 Art"],
+		],
+	},
+	{
+		group: "Editing",
+		items: [
+			["CullMonster", "Culling, my own app"],
+			["Lightroom Classic", "Edits"],
+			["Topaz Photo AI", "Noise reduction"],
+			["Premiere Pro", "Video"],
+			["SmugMug", "Client galleries"],
+		],
+	},
+	{
+		group: "Computers",
+		items: [
+			["Mac", "Daily driver"],
+			["ASUS Vivobook Pro 16X", "Linux box for my agents"],
+		],
+	},
+	{
+		group: "Software",
+		items: [
+			["T3 Code", "Runs my coding agents"],
+			["Claude Code and Codex", "The agents"],
+			["Cloudflare Workers and Alchemy", "Hosting and deploys"],
+			["TanStack Start", "Most of my web apps"],
+		],
+	},
 ];
 
 export const funFacts = [
@@ -375,3 +448,6 @@ export const funFacts = [
 	"Photographs marching bands.",
 	"Watches every Grand Tour stage.",
 ];
+
+/** A gallery photo's SmugMug URL at one size code. */
+export const photoUrl = (path: string, size: "M" | "L" | "XL" | "X2") => `${gallery.base}/${path.replaceAll("{s}", size)}`;

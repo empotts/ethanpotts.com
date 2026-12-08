@@ -1,7 +1,7 @@
 import { env } from "@/env";
 
 /** Which view a request got. Static assets never reach the Worker, so they're not counted here. */
-export type TrafficKind = "html" | "markdown" | "terminal" | "llms" | "sitemap";
+export type TrafficKind = "html" | "markdown" | "terminal" | "llms" | "sitemap" | "feed";
 
 const BOTS: [RegExp, string][] = [
 	[/ClaudeBot|Claude-User|Claude-SearchBot|anthropic/i, "claude"],

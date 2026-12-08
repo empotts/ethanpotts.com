@@ -130,9 +130,12 @@ function banner(s: Style) {
 function footer(pathname: string, s: Style) {
 	const pages: [string, string][] = [
 		["About", "/"],
+		["Now", "/now"],
 		["Projects", "/projects"],
 		["Work", "/resume"],
 		["Writing", "/blog"],
+		["Photos", "/photos"],
+		["Uses", "/uses"],
 	];
 	const nav = pages
 		.filter(([, path]) => path !== pathname)
