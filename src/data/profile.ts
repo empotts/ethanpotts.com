@@ -291,7 +291,7 @@ export const projects: Project[] = [
 		oneLiner: "An old laptop that runs my AI agents around the clock.",
 		description: "Ubuntu on a spare laptop. T3 Code runs coding agents and scheduled jobs, and I reach it over SSH through a Cloudflare Tunnel.",
 		stack: ["Ubuntu", "T3 Code", "Cloudflare Tunnel"],
-		href: "/blog/Linux-Agent-Box",
+		href: "/blog/linux-agent-box",
 		color: "#4a4a4a",
 	},
 	{

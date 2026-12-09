@@ -4,7 +4,7 @@ import { Desktop } from "@/components/Desktop";
 import { readingBootScript } from "@/components/ReadingControls";
 import { themeBootScript } from "@/components/theme";
 import { profile } from "@/data/profile";
-import { seo } from "@/lib/seo";
+import { jsonLd, person, seo, website } from "@/lib/seo";
 import { getPosts } from "@/posts/worker";
 import appCss from "../styles.css?url";
 
@@ -29,7 +29,7 @@ export const Route = createRootRoute({
 			{ rel: "manifest", href: "/manifest.json" },
 			{ rel: "alternate", type: "application/atom+xml", title: profile.name, href: "/feed.xml" },
 		],
-		scripts: [{ children: themeBootScript + readingBootScript }],
+		scripts: [{ children: themeBootScript + readingBootScript }, jsonLd(website, person)],
 	}),
 	shellComponent: RootDocument,
 });

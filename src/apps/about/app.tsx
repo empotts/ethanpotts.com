@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useDesktopData } from "@/components/desktop/data";
 import { useState } from "react";
 import { Logo } from "@/components/Logo";
-import { Window } from "@/components/Window";
+import { useAppFrame, Window } from "@/components/Window";
 import { currently, profile } from "@/data/profile";
 import { defineApp } from "../define";
 import { appVersion } from "../version";
@@ -10,13 +10,15 @@ import { appVersion } from "../version";
 function About() {
 	// Newest first, drafts already filtered out on the live site.
 	const latest = useDesktopData().posts[0];
+	// The name is the page heading only on the home page; elsewhere the page's own window or post has the H1.
+	const Name = useAppFrame()?.page ? "h1" : "p";
 	return (
 		<Window>
 			<div className="p-6">
 				<div className="flex items-center gap-4">
 					<Logo size={64} />
 					<div>
-						<h1 className="font-ui text-3xl leading-none font-semibold tracking-tight">{profile.name}</h1>
+						<Name className="font-ui text-3xl leading-none font-semibold tracking-tight">{profile.name}</Name>
 						<p className="mt-1 text-sm">{profile.location}</p>
 					</div>
 				</div>

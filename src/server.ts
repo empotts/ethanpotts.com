@@ -5,10 +5,13 @@ import { recordTraffic } from "@/lib/traffic";
 
 export default createServerEntry({
 	async fetch(request, ...rest) {
+		const redirect = canonicalRedirect(request);
+		if (redirect) return redirect;
+
 		const agent = agentResponse(request);
 		if (agent) {
 			const { pathname } = new URL(request.url);
-			const kind = pathname === "/sitemap.xml" ? "sitemap" : pathname === "/llms.txt" ? "llms" : pathname === "/feed.xml" ? "feed" : "markdown";
+			const kind = pathname === "/sitemap.xml" ? "sitemap" : pathname === "/llms.txt" || pathname === "/llms-full.txt" ? "llms" : pathname === "/feed.xml" ? "feed" : "markdown";
 			recordTraffic(request, kind, agent.status);
 			return agent;
 		}
@@ -52,3 +55,12 @@ export default createServerEntry({
 		return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 	},
 });
+
+/** Old addresses that moved: posts once had capitalised slugs, so send any capitals to the lowercase URL. */
+function canonicalRedirect(request: Request): Response | null {
+	if (request.method !== "GET" && request.method !== "HEAD") return null;
+	const url = new URL(request.url);
+	if (!url.pathname.startsWith("/blog/") || url.pathname === url.pathname.toLowerCase()) return null;
+	url.pathname = url.pathname.toLowerCase();
+	return new Response(null, { status: 301, headers: { location: url.toString(), "cache-control": "public, max-age=86400" } });
+}

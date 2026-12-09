@@ -265,8 +265,8 @@ p, li { text-wrap: pretty; }
 .win > header { border-radius: max(0px, calc(var(--win-r) - 2px)) max(0px, calc(var(--win-r) - 2px)) 0 0; }
 .win > :last-child:not(header) { border-bottom-left-radius: max(0px, calc(var(--win-r) - 2px)); border-bottom-right-radius: max(0px, calc(var(--win-r) - 2px)); }
 .titlebar { background-color: color-mix(in oklab, var(--accent) 20%, var(--bg)); }
-.titlebar h2, .titlebar > span, .titlebar > div { background: transparent; border-radius: 999px; padding-block: 3px; }
-.titlebar h2 { font-weight: 600; }
+.titlebar :is(h1, h2), .titlebar > span, .titlebar > div { background: transparent; border-radius: 999px; padding-block: 3px; }
+.titlebar :is(h1, h2) { font-weight: 600; }
 /* Boxes inside windows and articles round off to match. */
 .border-2.border-black { border-radius: 6px; }
 
@@ -427,8 +427,8 @@ p, li { text-wrap: pretty; }
 	background: repeating-linear-gradient(transparent 0 2px, color-mix(in srgb, var(--bg) 35%, transparent) 2px 3px);
 	animation: crt-flicker 6s steps(1) infinite;
 }
-[data-theme="phosphor"] .titlebar h2::after,
-[data-theme="amber"] .titlebar h2::after {
+[data-theme="phosphor"] .titlebar :is(h1, h2)::after,
+[data-theme="amber"] .titlebar :is(h1, h2)::after {
 	content: "█";
 	margin-left: 0.35em;
 	animation: cursor-blink 1s steps(1) infinite;
@@ -444,7 +444,7 @@ p, li { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
 	[data-theme] body::after,
-	[data-theme] .titlebar h2::after {
+	[data-theme] .titlebar :is(h1, h2)::after {
 		animation: none;
 	}
 }

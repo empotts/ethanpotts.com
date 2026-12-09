@@ -1,4 +1,4 @@
-import { profile } from "@/data/profile";
+import { education, profile, skills } from "@/data/profile";
 
 export const SITE_URL = "https://ethanpotts.com";
 export const SITE_NAME = "Ethan Potts";
@@ -43,4 +43,43 @@ export function seo({
 		],
 		links: [{ rel: "canonical", href: url }],
 	};
+}
+
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const OG_IMAGE = DEFAULT_IMAGE.url;
+export const abs = (path: string) => new URL(path, SITE_URL).toString();
+
+/** Who the site is about, for search engines and AI answers (schema.org Person). */
+export const person = {
+	"@type": "Person",
+	"@id": PERSON_ID,
+	name: profile.name,
+	givenName: profile.first,
+	familyName: profile.last,
+	url: `${SITE_URL}/`,
+	image: `${SITE_URL}/icon-512.png`,
+	jobTitle: profile.role,
+	description: profile.intro,
+	worksFor: { "@type": "Organization", name: profile.company, url: "https://www.spscommerce.com" },
+	alumniOf: { "@type": "CollegeOrUniversity", name: education.school, url: "https://www.uark.edu" },
+	homeLocation: { "@type": "Place", name: profile.location },
+	knowsAbout: [...skills.daily, ...skills.infra, "AI agents", "Model Context Protocol", "Photography"],
+	sameAs: [profile.github, profile.linkedin],
+};
+
+export const website = {
+	"@type": "WebSite",
+	"@id": WEBSITE_ID,
+	url: `${SITE_URL}/`,
+	name: SITE_NAME,
+	description: profile.intro,
+	inLanguage: "en-US",
+	author: { "@id": PERSON_ID },
+	publisher: { "@id": PERSON_ID },
+};
+
+/** One `<script type="application/ld+json">` for a route's `head().scripts`. */
+export function jsonLd(...nodes: object[]) {
+	return { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }) };
 }

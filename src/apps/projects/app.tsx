@@ -32,6 +32,27 @@ function Projects() {
 					);
 				})}
 			</div>
+			{/* The same projects as a plain list, for screen readers and crawlers; the icon grid above is the visual version. */}
+			<ul className="sr-only" aria-label="Projects, with links">
+				{publicProjects.map((p) => (
+					<li key={p.slug}>
+						<h2>{p.name}</h2>
+						<p>
+							{p.description} {p.year}. Built with {p.stack.join(", ")}.
+						</p>
+						{p.href && (
+							<a href={p.href} tabIndex={-1} {...(p.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>
+								{p.href.startsWith("/") ? `Read about ${p.name}` : `Visit ${p.name}`}
+							</a>
+						)}{" "}
+						{p.repo && (
+							<a href={p.repo} tabIndex={-1} target="_blank" rel="noreferrer">
+								{p.name} source code
+							</a>
+						)}
+					</li>
+				))}
+			</ul>
 		</Window>
 	);
 }

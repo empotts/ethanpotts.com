@@ -45,11 +45,11 @@ function DeskIcon({ id, icon, label, onOpen, info }: DesktopApp) {
 }
 
 /** One app's window: its body inside the frame context, loaded on demand. */
-function AppWindow({ app, active, payload, onClose }: { app: AppDef; active: boolean; payload: unknown; onClose: () => void }) {
+function AppWindow({ app, active, page, payload, onClose }: { app: AppDef; active: boolean; page: boolean; payload: unknown; onClose: () => void }) {
 	const Body = appBody(app);
 	if (!Body) return null;
 	return (
-		<AppFrameContext.Provider value={{ app, active, embedded: false, close: onClose }}>
+		<AppFrameContext.Provider value={{ app, active, page, embedded: false, close: onClose }}>
 			{/* No placeholder window: the real one sweeps open once its code arrives (usually preloaded on hover). */}
 			<Suspense fallback={null}>
 				<Body payload={payload} />
@@ -156,7 +156,7 @@ export function Desktop({ posts, children }: { posts: PostSummary[]; children: R
 						{apps
 							.filter((a) => hasWindow(a) && visible.has(a.id))
 							.map((a) => (
-								<AppWindow key={`${a.id}:${seq[a.id] ?? 0}`} app={a} active={active === a.id} payload={payload[a.id]} onClose={closeApp(a.id)} />
+								<AppWindow key={`${a.id}:${seq[a.id] ?? 0}`} app={a} active={active === a.id} page={a.id === (current ?? "about")} payload={payload[a.id]} onClose={closeApp(a.id)} />
 							))}
 					</div>
 					{children}

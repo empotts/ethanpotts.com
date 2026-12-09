@@ -198,6 +198,7 @@ function llmsTxt() {
 		`> ${profile.intro}`,
 		"",
 		"Every page below is also available as markdown: request it with `Accept: text/markdown`.",
+		`The whole site, every post included, is one file at ${abs("/llms-full.txt")}.`,
 		"",
 		"## Pages",
 		"",
@@ -210,6 +211,12 @@ function llmsTxt() {
 		...posts.map(postLine),
 		...(games().length ? ["", "## Games", "", ...games().map(gameLine)] : []),
 	].join("\n");
+}
+
+/** Every page and post as one markdown file, for agents that want it all in one request. */
+function llmsFullTxt() {
+	const sections = [home(), workPage(), projectsPage(), usesPage(), photosPage(), ...games().map((g) => appPage(g.id) ?? ""), ...posts.map((p) => postPage(p.slug) ?? "")];
+	return [`<!-- ${profile.name} (${abs("/")}): the full site as markdown. Index: ${abs("/llms.txt")} -->`, "", sections.join("\n\n---\n\n"), ""].join("\n");
 }
 
 function sitemap() {
@@ -307,6 +314,11 @@ export function agentResponse(request: Request): Response | null {
 	}
 	if (pathname === "/llms.txt") {
 		return new Response(request.method === "HEAD" ? null : llmsTxt(), {
+			headers: { "content-type": "text/plain; charset=utf-8", "cache-control": CACHE },
+		});
+	}
+	if (pathname === "/llms-full.txt") {
+		return new Response(request.method === "HEAD" ? null : llmsFullTxt(), {
 			headers: { "content-type": "text/plain; charset=utf-8", "cache-control": CACHE },
 		});
 	}

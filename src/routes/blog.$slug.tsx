@@ -4,7 +4,7 @@ import { FullscreenModal } from "@/components/FullscreenModal";
 import { ReadingMenu, useReadingPrefs } from "@/components/ReadingControls";
 import { ShareButton } from "@/components/ShareButton";
 import { formatDay } from "@/lib/dates";
-import { SITE_URL, seo } from "@/lib/seo";
+import { abs, jsonLd, OG_IMAGE, PERSON_ID, seo, WEBSITE_ID } from "@/lib/seo";
 import { postComponents } from "@/posts/components";
 import { loadMdx, useMdx } from "@/posts/mdx";
 import { getPost } from "@/posts/worker";
@@ -35,22 +35,29 @@ export const Route = createFileRoute("/blog/$slug")({
 			...(data?.updated ? [{ property: "article:modified_time", content: data.updated }] : []),
 			...(data?.tags ?? []).map((tag) => ({ property: "article:tag", content: tag })),
 		];
-		const jsonLd = data && {
-			"@context": "https://schema.org",
+		const url = abs(path);
+		const ld = data && {
 			"@type": "BlogPosting",
+			"@id": `${url}#post`,
 			headline: data.title,
 			description: data.description,
-			author: { "@type": "Person", name: data.author, url: SITE_URL },
+			image: OG_IMAGE,
+			author: { "@id": PERSON_ID },
+			publisher: { "@id": PERSON_ID },
 			datePublished: data.date,
 			dateModified: data.updated ?? data.date,
 			keywords: data.tags.join(", ") || undefined,
-			url: new URL(path, SITE_URL).toString(),
+			timeRequired: `PT${data.minutes}M`,
+			inLanguage: "en-US",
+			url,
+			mainEntityOfPage: { "@type": "WebPage", "@id": url, isPartOf: { "@id": WEBSITE_ID } },
+			isPartOf: { "@id": `${abs("/blog")}#blog` },
 		};
 		return {
 			...meta,
 			meta: [...meta.meta, ...article],
 			styles: [{ children: loaderData?.post.css ?? "" }],
-			scripts: jsonLd ? [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }] : [],
+			scripts: ld ? [jsonLd(ld)] : [],
 		};
 	},
 	component: Post,

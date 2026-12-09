@@ -13,6 +13,8 @@ export type AppFrame = {
 	active: boolean;
 	/** True when the app is embedded in an article instead of floating on the desk. */
 	embedded: boolean;
+	/** True when this window is what the current URL is about, so its title is the page's main heading. */
+	page?: boolean;
 	close: () => void;
 };
 export const AppFrameContext = createContext<AppFrame | null>(null);
@@ -70,6 +72,8 @@ function DeskWindow({ title: titleProp, children, footer, x: xProp, y: yProp, wi
 	const id = idProp ?? frame?.app.id ?? "window";
 	const cfg = frame?.app.window;
 	const title = titleProp ?? frame?.app.title ?? "";
+	// About carries its own H1 (the name); any other window the URL points at titles the page.
+	const Heading = frame?.page && frame.app.id !== "about" ? "h1" : "h2";
 	const close = onCloseProp ?? frame?.close ?? (() => {});
 	const x0 = xProp ?? cfg?.x ?? 120;
 	const y0 = yProp ?? cfg?.y ?? 80;
@@ -245,7 +249,7 @@ function DeskWindow({ title: titleProp, children, footer, x: xProp, y: yProp, wi
 				className={`relative flex h-7 shrink-0 items-center border-b-2 border-black px-2 py-1 select-none ${fixed ? "cursor-default" : "cursor-grab active:cursor-grabbing"} ${active ? "titlebar" : ""}`}
 			>
 				<TrafficLights title={title} onClose={requestClose} onMaximize={maximize} maximized={max} dim={!active} />
-				<h2 className="pointer-events-none absolute left-1/2 max-w-[calc(100%-9rem)] -translate-x-1/2 truncate bg-white px-2 font-ui text-sm leading-none">{title}</h2>
+				<Heading className="pointer-events-none absolute left-1/2 max-w-[calc(100%-9rem)] -translate-x-1/2 truncate bg-white px-2 font-ui text-sm leading-none">{title}</Heading>
 			</header>
 			<div data-win-body data-enter={animateIn && shown ? "" : undefined} className={`scroll-retro min-h-0 flex-1 overflow-auto ${cfg?.height ? "win-fixed-h" : ""}`}>
 				{children}
